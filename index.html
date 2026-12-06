@@ -52,11 +52,16 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
 .pusto{background:var(--karta);border:1px solid var(--linia);border-top:0;padding:14px;text-align:center;color:var(--tekst-2)}
 .lista{touch-action:pan-y}
 /* telefon: zawodnicy jeden pod drugim */
+.z .sr,.z .sc{display:none}
 @media (max-width:560px){
-  .mecz{grid-template-columns:1fr;row-gap:3px;padding:9px 12px}
-  .z.a{justify-content:flex-end;text-align:left;flex-direction:row-reverse}
-  .vs{display:none}
-  .vs.ma{display:flex;justify-content:center;padding:1px 0}
+  .mecz{grid-template-columns:1fr;row-gap:5px;padding:9px 12px}
+  .z.a{justify-content:flex-start;text-align:left}
+  .z img{order:1}
+  .z .nm{order:2;flex:1}
+  .z .sr{display:inline-block;order:3;min-width:3.8em;text-align:right}
+  .z .sc{display:inline-block;order:4;min-width:1.5em;text-align:right;font-weight:700}
+  .vs,.vs.ma{display:none}
+  .vs.ma.pelny{display:flex;justify-content:center;padding:1px 0}
 }
 </style>
 </head>
@@ -263,16 +268,25 @@ const DNI = [
     return {a:zawodnik(p[0]),b:zawodnik(p[1]||""),wynik:w,runda:r};
   }
   function liczba(x){return String(x).trim().replace(".",",")}
+  function srOd(m,i){return m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr[i]:""}
+  function wOd(m,i){var p=podziel(m.wynik);return p?p[i]:""}
   function htmlSrodek(m){
     var sr=m.sr&&m.sr.length===2?m.sr:null;
     if(!m.wynik&&!sr) return '<div class="vs">–</div>';
-    return '<div class="vs ma">'+(sr?'<span class="sr">('+esc(liczba(sr[0]))+')</span>':'')
+    return '<div class="vs ma'+(m.wynik&&!podziel(m.wynik)?' pelny':'')+'">'+(sr?'<span class="sr">('+esc(liczba(sr[0]))+')</span>':'')
       +(m.wynik?'<span class="wynik">'+esc(m.wynik)+'</span>':'<span>–</span>')
       +(sr?'<span class="sr">('+esc(liczba(sr[1]))+')</span>':'')+'</div>';
   }
-  function htmlZ(z,kl){
-    var u=flaga(z.k), im=u?'<img src="'+u+'" alt="">':'';
-    return '<div class="z '+kl+'">'+(kl==="a"?'<span>'+esc(z.n)+'</span>'+im:im+'<span>'+esc(z.n)+'</span>')+'</div>';
+  /* "3-0" -> ["3","0"]; gdy nie da się podzielić, zwraca null */
+  function podziel(w){
+    var x=/^\s*([^\s:\-–—]+)\s*[:\-–—]\s*([^\s:\-–—]+)\s*$/.exec(w||"");
+    return x?[x[1],x[2]]:null;
+  }
+  /* sr = średnia, sc = wynik tego zawodnika – widoczne tylko na telefonie */
+  function htmlZ(z,kl,sr,sc){
+    var u=flaga(z.k), im=u?'<img src="'+u+'" alt="">':'', nm='<span class="nm">'+esc(z.n)+'</span>',
+        extra=(sr!==""?'<span class="sr">('+esc(liczba(sr))+')</span>':'')+(sc!==""?'<span class="sc">'+esc(sc)+'</span>':'');
+    return '<div class="z '+kl+'">'+(kl==="a"?nm+im:im+nm)+extra+'</div>';
   }
 
   var root=document.getElementById("w"), dane=[], idx=0, dzienWybrany=null;
@@ -315,7 +329,7 @@ const DNI = [
       (s.mecze||[]).forEach(function(l){
         var m=mecz(l), r=m.runda||s.runda||"";
         if(r!==ostR||USTAWIENIA.rundaPrzyKazdymMeczu){ if(r) html+='<div class="runda">'+esc(r)+'</div>'; ostR=r }
-        html+='<div class="mecz">'+htmlZ(m.a,"a")+htmlSrodek(m)+htmlZ(m.b,"b")+'</div>';
+        html+='<div class="mecz">'+htmlZ(m.a,"a",srOd(m,0),wOd(m,0))+htmlSrodek(m)+htmlZ(m.b,"b",srOd(m,1),wOd(m,1))+'</div>';
       });
     });
     html+='</div><div class="pasek"><span>'+(dz&&!dzienWybrany?(idx+1)+' / '+dane.length+' dni':'')+'</span>'
