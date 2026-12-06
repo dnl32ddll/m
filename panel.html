@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Łączy Nas Dart</title>
+<title>Panel</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#eef0f3;color:#1c2434;font-size:14px}
@@ -71,7 +71,7 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <details id="ustawienia">
   <summary>Ustawienia publikacji i wczytywania</summary>
   <div class="ustaw">
-    <label>Repozytorium (konto/nazwa)<input id="u-repo" placeholder="tprz2209/mecze"></label>
+    <label>Repozytorium (konto/nazwa)<input id="u-repo" placeholder="dnl32ddll/m"></label>
     <label>Gałąź<input id="u-galaz" placeholder="main"></label>
     <label>Ścieżka pliku z danymi<input id="u-sciezka" placeholder="meczow.json"></label>
     <label>Plik widżetu (do podglądu)<input id="u-widzet" placeholder="index.html"></label>
@@ -804,7 +804,7 @@ $("#b-dzien-usun").onclick=function(){
 };
 
 /* ---------- ustawienia ---------- */
-var U={repo:"",galaz:"main",sciezka:"meczow.json",widzet:"index.html",token:"",zapam:false};
+var U={repo:"dnl32ddll/m",galaz:"main",sciezka:"meczow.json",widzet:"index.html",token:"",zapam:false};
 function wczytajU(){try{Object.assign(U,JSON.parse(localStorage.getItem(LSU)||"{}"))}catch(e){}
   $("#u-repo").value=U.repo;$("#u-galaz").value=U.galaz;$("#u-sciezka").value=U.sciezka;$("#u-widzet").value=U.widzet;$("#u-token").value=U.token;$("#u-zapam").checked=U.zapam}
 function czytajU(){
@@ -916,7 +916,7 @@ function sha256(a){
   return r;
 }
 function skrot(h){return sha256(unescape(encodeURIComponent(SOL+h)))}
-function odblokuj(){document.title="Panel meczów – Łączy Nas Dart";document.body.classList.remove("zablokowany");$("#brama").style.display="none";init()}
+function odblokuj(){document.title="Panel";document.body.classList.remove("zablokowany");$("#brama").style.display="none";init()}
 (function(){
   var ok=false; try{ok=localStorage.getItem(LSH)===HASH_HASLA}catch(e){}
   if(ok) return odblokuj();
