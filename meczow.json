@@ -37,7 +37,7 @@
  ]},
  {"data":"2026-12-14","turniej":"MŚ PDC","tv":"C+ Sport 2 (od 20), C+ Sport 5 (od 22), Superbet","sesje":[
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Kim Huybrechts|be","b":"Haruki Muramatsu|jp"},
+   {"runda":"1. runda","a":"Kim Huybrechts|be","b":"Haruki Muramatsu|jp","wynik":"0-3","sr":["86,93","92,46"]},
    {"runda":"1. runda","a":"(24) Rob Cross|gb-eng","b":"Derek Coulson|gb-wls"},
    {"runda":"1. runda","a":"(7) Ross Smith|gb-eng","b":"Rusty-Jake Rodriguez|at"},
    {"runda":"1. runda","a":"Michael Smith|gb-eng","b":"Brody Klinge|au"}
