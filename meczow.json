@@ -60,7 +60,7 @@
  {"data":"2026-12-16","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:40","mecze":[
    {"runda":"1. runda","a":"Sebastian Białecki|pl","b":"Christian Perez|ph","wynik":"1-3","sr":["89,7","93,1"]},
-   {"runda":"1. runda","a":"Rob Owen|gb-wls","b":"David Cameron|ca"},
+   {"runda":"1. runda","a":"Rob Owen|gb-wls","b":"David Cameron|ca","wynik":"3-0","sr":["104,01","92,53"]},
    {"runda":"1. runda","a":"(17) Kevin Doets|nl","b":"Dawid Herberg|pl"},
    {"runda":"1. runda","a":"(13) Josh Rock|gb-nir","b":"Adam Gawlas|cz"}
   ]},
