@@ -87,7 +87,7 @@
  ]},
  {"data":"2026-12-18","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:40","mecze":[
-   {"runda":"1. runda","a":"Brendan Dolan|ie","b":"Ryuta Arihara|jp"},
+   {"runda":"1. runda","a":"Brendan Dolan|ie","b":"Ryuta Arihara|jp","wynik":"2-3","sr":["91,28","90,99"]},
    {"runda":"1. runda","a":"(27) Ryan Joyce|gb-eng","b":"Leon Weber|de"},
    {"runda":"1. runda","a":"Peter Wright|gb-sct","b":"Henry Coates|gb-eng"},
    {"runda":"1. runda","a":"(12) Martin Schindler|de","b":"Mario Vandenbogaerde|be"}
