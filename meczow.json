@@ -101,7 +101,7 @@
  ]},
  {"data":"2026-12-19","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:40","mecze":[
-   {"runda":"1. runda","a":"Richard Veenstra|nl","b":"Man Lok Leung|hk"},
+   {"runda":"1. runda","a":"Richard Veenstra|nl","b":"Man Lok Leung|hk","wynik":"0-3","sr":["86,48","90,23"]},
    {"runda":"1. runda","a":"Dave Chisnall|gb-eng","b":"Lisa Ashton|gb-eng"},
    {"runda":"1. runda","a":"(21) Krzysztof Ratajski|pl","b":"Jim Long|ca"},
    {"runda":"1. runda","a":"(15) Danny Noppert|nl","b":"Brayden Hall|ca"}
