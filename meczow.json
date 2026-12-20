@@ -115,7 +115,7 @@
  ]},
  {"data":"2026-12-20","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"Cor Dekker|no","b":"Ian White|gb-eng"},
+   {"runda":"2. runda","a":"Cor Dekker|no","b":"Ian White|gb-eng","wynik":"3-1","sr":["90,97","90,88"]},
    {"runda":"2. runda","a":"(28) Andrew Gilding|gb-eng","b":"Haruki Muramatsu|jp"},
    {"runda":"2. runda","a":"Jack Drayton|gb-eng","b":"Jeffrey de Graaf|se"},
    {"runda":"2. runda","a":"(32) Joe Cullen|gb-eng","b":"Scott Williams|gb-eng"}
