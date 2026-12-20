@@ -59,10 +59,10 @@
  ]},
  {"data":"2026-12-16","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:40","mecze":[
-   {"runda":"1. runda","a":"Sebastian Białecki|pl","b":"Christian Perez|ph","wynik":"1-3","sr":["89,7","93,1"]},
+   {"runda":"1. runda","a":"Sebastian Białecki|pl","b":"Christian Perez|ph","wynik":"1-3","sr":["89,70","93,10"]},
    {"runda":"1. runda","a":"Rob Owen|gb-wls","b":"David Cameron|ca","wynik":"3-0","sr":["104,01","92,53"]},
-   {"runda":"1. runda","a":"(17) Kevin Doets|nl","b":"Dawid Herberg|pl","wynik":"3-0","sr":["84,45","74,1"]},
-   {"runda":"1. runda","a":"(13) Josh Rock|gb-nir","b":"Adam Gawlas|cz","wynik":"1-3","sr":["86,97","89,9"]}
+   {"runda":"1. runda","a":"(17) Kevin Doets|nl","b":"Dawid Herberg|pl","wynik":"3-0","sr":["84,45","74,10"]},
+   {"runda":"1. runda","a":"(13) Josh Rock|gb-nir","b":"Adam Gawlas|cz","wynik":"1-3","sr":["86,97","89,90"]}
   ]},
   {"od":"20:15","mecze":[
    {"runda":"1. runda","a":"Karel Sedlacek|cz","b":"David Munyua|ke","wynik":"3-0","sr":["80,93","76,27"]},
@@ -125,6 +125,34 @@
    {"runda":"2. runda","a":"Beau Greaves|gb-eng","b":"Gabriel Clemens|de"},
    {"runda":"2. runda","a":"(1) Luke Littler|gb-eng","b":"Adam Sevada|us"},
    {"runda":"2. runda","a":"(20) Jermaine Wattimena|nl","b":"Ricky Evans|gb-eng"}
+  ]}
+ ]},
+ {"data":"2026-12-21","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"2. runda","a":"(29) William O’Connor|ie","b":"Ritchie Edhouse|gb-eng"},
+   {"runda":"2. runda","a":"(21) Krzysztof Ratajski|pl","b":"Christian Perez|ph"},
+   {"runda":"2. runda","a":"Adam Gawlas|cz","b":"Charlie Manby|gb-eng"},
+   {"runda":"2. runda","a":"(24) Rob Cross|gb-eng","b":"Ricardo Pietreczko|de"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"2. runda","a":"(12) Martin Schindler|de","b":"Karel Sedlacek|cz"},
+   {"runda":"2. runda","a":"Joe Hunt|gb-eng","b":"Archie Self|gb-eng"},
+   {"runda":"2. runda","a":"(4) Luke Humphries|gb-eng","b":"Bradley Brooks|gb-eng"},
+   {"runda":"2. runda","a":"(9) Nathan Aspinall|gb-eng","b":"Callan Rydz|gb-eng"}
+  ]}
+ ]},
+ {"data":"2026-12-22","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"2. runda","a":"(31) Daryl Gurney|gb-nir","b":"Mensur Suljović|at"},
+   {"runda":"2. runda","a":"(26) Niels Zonneveld|nl","b":"Paolo Nebrida|ph"},
+   {"runda":"2. runda","a":"(15) Danny Noppert|nl","b":"Justin Hood|gb-eng"},
+   {"runda":"2. runda","a":"(10) Stephen Bunting|gb-eng","b":"Lukas Wenig|de"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"2. runda","a":"(23) Dirk van Duijvenbode|nl","b":"Raymond van Barneveld|nl"},
+   {"runda":"2. runda","a":"(18) Gary Anderson|gb-sct","b":"Michael Smith|gb-eng"},
+   {"runda":"2. runda","a":"(2) Gian van Veen|nl","b":"Henry Coates|gb-eng"},
+   {"runda":"2. runda","a":"(7) Ross Smith|gb-eng","b":"Rob Owen|gb-wls"}
   ]}
  ]}
 ]}
