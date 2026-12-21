@@ -154,5 +154,19 @@
    {"runda":"2. runda","a":"(2) Gian van Veen|nl","b":"Henry Coates|gb-eng"},
    {"runda":"2. runda","a":"(7) Ross Smith|gb-eng","b":"Rob Owen|gb-wls"}
   ]}
+ ]},
+ {"data":"2026-12-23","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"2. runda","a":"(30) Niko Springer|de","b":"Ryuta Arihara|jp"},
+   {"runda":"2. runda","a":"(27) Ryan Joyce|gb-eng","b":"Nitin Kumar|in"},
+   {"runda":"2. runda","a":"Raymond Smith|au","b":"Alan Soutar|gb-sct"},
+   {"runda":"2. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Man Lok Leung|hk"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"2. runda","a":"(11) Wessel Nijman|nl","b":"Max Hopp|de"},
+   {"runda":"2. runda","a":"(14) Ryan Searle|gb-eng","b":"Cam Crabtree|gb-eng"},
+   {"runda":"2. runda","a":"(6) Michael van Gerwen|nl","b":"Keane Barry|ie"},
+   {"runda":"2. runda","a":"(22) Damon Heta|au","b":"Dave Chisnall|gb-eng"}
+  ]}
  ]}
 ]}
