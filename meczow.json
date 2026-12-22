@@ -143,7 +143,7 @@
  ]},
  {"data":"2026-12-22","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"(31) Daryl Gurney|gb-nir","b":"Mensur Suljović|at"},
+   {"runda":"2. runda","a":"(31) Daryl Gurney|gb-nir","b":"Mensur Suljović|at","wynik":"3-2","sr":["96,4","96,33"]},
    {"runda":"2. runda","a":"(26) Niels Zonneveld|nl","b":"Paolo Nebrida|ph"},
    {"runda":"2. runda","a":"(15) Danny Noppert|nl","b":"Justin Hood|gb-eng"},
    {"runda":"2. runda","a":"(10) Stephen Bunting|gb-eng","b":"Lukas Wenig|de"}
