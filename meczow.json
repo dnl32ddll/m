@@ -168,5 +168,35 @@
    {"runda":"2. runda","a":"(6) Michael van Gerwen|nl","b":"Keane Barry|ie","wynik":"3-1","sr":["97,61","99,73"]},
    {"runda":"2. runda","a":"(22) Damon Heta|au","b":"Dave Chisnall|gb-eng","wynik":"1-3","sr":["87,98","94,96"]}
   ]}
+ ]},
+ {"data":"2026-12-24","turniej":"MŚ PDC","tv":"","sesje":[
+ ]},
+ {"data":"2026-12-25","turniej":"MŚ PDC","tv":"","sesje":[
+ ]},
+ {"data":"2026-12-26","turniej":"MŚ PDC","tv":"","sesje":[
+ ]},
+ {"data":"2026-12-27","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"3. runda","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl"},
+   {"runda":"3. runda","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl"},
+   {"runda":"3. runda","a":"Callan Rydz|gb-eng","b":"(24) Rob Cross|gb-eng"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"3. runda","a":"(12) Martin Schindler|de","b":"(21) Krzysztof Ratajski|pl"},
+   {"runda":"3. runda","a":"Beau Greaves|gb-eng","b":"Jack Drayton|gb-eng"},
+   {"runda":"3. runda","a":"(1) Luke Littler|gb-eng","b":"Scott Williams|gb-eng"}
+  ]}
+ ]},
+ {"data":"2026-12-28","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"3. runda","a":"Alan Soutar|gb-sct","b":"(30) Niko Springer|de"},
+   {"runda":"3. runda","a":"Archie Self|gb-eng","b":"(28) Andrew Gilding|gb-eng"},
+   {"runda":"3. runda","a":"Justin Hood|gb-eng","b":"(18) Gary Anderson|gb-sct"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"3. runda","a":"(7) Ross Smith|gb-eng","b":"(26) Niels Zonneveld|nl"},
+   {"runda":"3. runda","a":"(4) Luke Humphries|gb-eng","b":"Ritchie Edhouse|gb-eng"},
+   {"runda":"3. runda","a":"(2) Gian van Veen|nl","b":"(31) Daryl Gurney|gb-nir"}
+  ]}
  ]}
 ]}
