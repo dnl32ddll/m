@@ -158,7 +158,7 @@
  {"data":"2026-12-23","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
    {"runda":"2. runda","a":"(30) Niko Springer|de","b":"Ryuta Arihara|jp","wynik":"3-1","sr":["92,99","88,75"]},
-   {"runda":"2. runda","a":"(27) Ryan Joyce|gb-eng","b":"Nitin Kumar|in"},
+   {"runda":"2. runda","a":"(27) Ryan Joyce|gb-eng","b":"Nitin Kumar|in","wynik":"3-0","sr":["88,82","78,84"]},
    {"runda":"2. runda","a":"Raymond Smith|au","b":"Alan Soutar|gb-sct"},
    {"runda":"2. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Man Lok Leung|hk"}
   ]},
