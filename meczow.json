@@ -216,5 +216,26 @@
    {"runda":"4. runda","a":"TBA","b":"TBA"},
    {"runda":"4. runda","a":"TBA","b":"TBA"}
   ]}
+ ]},
+ {"data":"2027-01-01","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"},
+   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"},
+   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"}
+  ]}
+ ]},
+ {"data":"2027-01-02","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"20:45","mecze":[
+   {"runda":"Półfinał","a":"TBA","b":"TBA"},
+   {"runda":"Półfinał","a":"TBA","b":"TBA"}
+  ]}
+ ]},
+ {"data":"2027-01-03","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"21:15","mecze":[
+   {"runda":"FINAŁ","a":"TBA","b":"TBA"}
+  ]}
  ]}
 ]}
