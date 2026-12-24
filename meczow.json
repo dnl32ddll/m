@@ -192,5 +192,29 @@
    {"runda":"3. runda","a":"(4) Luke Humphries|gb-eng","b":"Ritchie Edhouse|gb-eng"},
    {"runda":"3. runda","a":"(2) Gian van Veen|nl","b":"(31) Daryl Gurney|gb-nir"}
   ]}
+ ]},
+ {"data":"2026-12-29","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"3. runda","a":"Cam Crabtree|gb-eng","b":"Man Lok Leung|hk"},
+   {"runda":"3. runda","a":"Max Hopp|de","b":"Dave Chisnall|gb-eng"},
+   {"runda":"3. runda","a":"(10) Stephen Bunting|gb-eng","b":"Raymond van Barneveld|nl"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"3. runda","a":"(6) Michael van Gerwen|nl","b":"(27) Ryan Joyce|gb-eng"},
+   {"runda":"4.  runda","a":"TBA","b":"TBA"},
+   {"runda":"4.  runda","a":"TBA","b":"TBA"}
+  ]}
+ ]},
+ {"data":"2026-12-30","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
+  {"od":"13:45","mecze":[
+   {"runda":"4. runda","a":"TBA","b":"TBA"},
+   {"runda":"4. runda","a":"TBA","b":"TBA"},
+   {"runda":"4. runda","a":"TBA","b":"TBA"}
+  ]},
+  {"od":"20:15","mecze":[
+   {"runda":"4. runda","a":"TBA","b":"TBA"},
+   {"runda":"4. runda","a":"TBA","b":"TBA"},
+   {"runda":"4. runda","a":"TBA","b":"TBA"}
+  ]}
  ]}
 ]}
