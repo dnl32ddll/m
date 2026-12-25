@@ -51,6 +51,16 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
 .pasek button:hover{background:rgba(255,255,255,.15)}
 .pusto{background:var(--karta);border:1px solid var(--linia);border-top:0;padding:14px;text-align:center;color:var(--tekst-2)}
 .lista{touch-action:pan-y}
+.mecz.dr{grid-template-columns:64px 1fr auto 1fr}
+.mecz.dr.b0{background:var(--karta)}
+.mecz.dr.b1{background:var(--karta-2)}
+.kd{color:var(--tekst-2);font-size:.75rem;white-space:nowrap}
+.kd:empty{display:none}
+.z.wy .nm{font-weight:700}
+.z .nm.tba{color:var(--tekst-2);font-weight:400}
+.drnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.chip{font:inherit;font-size:.78rem;border:1px solid var(--linia);background:#e9e9e9;color:var(--tekst);border-radius:14px;padding:3px 10px;cursor:pointer}
+.chip.on{background:var(--akcent);border-color:var(--akcent);color:#fff}
 /* telefon: zawodnicy jeden pod drugim */
 .z .sr,.z .sc{display:none}
 @media (max-width:560px){
@@ -60,6 +70,7 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
   .z .nm{order:2;flex:1}
   .z .sr{display:inline-block;order:3;min-width:3.8em;text-align:right}
   .z .sc{display:inline-block;order:4;min-width:1.5em;text-align:right;font-weight:700}
+  .mecz.dr{grid-template-columns:1fr}
   .vs,.vs.ma{display:none}
   .vs.ma.pelny{display:flex;justify-content:center;padding:1px 0}
 }
@@ -79,6 +90,7 @@ const USTAWIENIA = {
   sesjaTrwaGodz: 4,         // tyle godzin od startu sesji ma ona znacznik „TERAZ”
   domyslneTV: "",           // kanał, jeśli dzień/sesja nie ma własnego (puste = nic)
   rundaPrzyKazdymMeczu: false, // true = nazwa rundy nad każdym meczem; false = tylko gdy runda się zmienia
+  drabinka: true,           // true = pod meczami pokazuj drabinkę (dane z sekcji "drabinka" w meczow.json)
   odswiezajCoSek: 90,       // jak często (w sekundach) pobierać meczow.json ponownie
   zrodloJSON: "meczow.json"            // opcjonalnie: adres pliku meczow.json na GitHubie (puste = użyj listy poniżej)
 };
@@ -283,13 +295,44 @@ const DNI = [
     return x?[x[1],x[2]]:null;
   }
   /* sr = średnia, sc = wynik tego zawodnika – widoczne tylko na telefonie */
-  function htmlZ(z,kl,sr,sc){
-    var u=flaga(z.k), im=u?'<img src="'+u+'" alt="">':'', nm='<span class="nm">'+esc(z.n)+'</span>',
+  function htmlZ(z,kl,sr,sc,w){
+    var u=flaga(z.k), im=u?'<img src="'+u+'" alt="">':'', nm='<span class="nm'+(z.n?'':' tba')+'">'+esc(z.n||"TBA")+'</span>',
         extra=(sr!==""?'<span class="sr">('+esc(liczba(sr))+')</span>':'')+(sc!==""?'<span class="sc">'+esc(sc)+'</span>':'');
-    return '<div class="z '+kl+'">'+(kl==="a"?nm+im:im+nm)+extra+'</div>';
+    return '<div class="z '+kl+(w?' wy':'')+'">'+(kl==="a"?nm+im:im+nm)+extra+'</div>';
   }
 
-  var root=document.getElementById("w"), dane=[], idx=0, dzienWybrany=null;
+  var root=document.getElementById("w"), dane=[], idx=0, dzienWybrany=null, drab=[], rundaDr=null;
+  var NAZWY_R=["1. runda","2. runda","3. runda","4. runda","Ćwierćfinał","Półfinał","Finał"];
+  function nrRundy(s){
+    var t=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/\s+/g," ").trim(), m=/^(\d)\.?\s*runda/.exec(t);
+    if(m) return +m[1]-1; if(/cwierc/.test(t)) return 4; if(/^pol/.test(t)) return 5; if(/final/.test(t)) return 6; return -1;
+  }
+  function grupaDr(r,i){return (r<=1?(i>>2):(i>>1))&1}
+  function wierszDr(m,r,i){
+    var a=zawodnik(m.a||""), b=zawodnik(m.b||""), p=podziel(m.wynik);
+    var wa=!!(p&&+p[0]>+p[1]), wb=!!(p&&+p[1]>+p[0]);
+    var sr=m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr:null, mm={wynik:m.wynik||"",sr:sr};
+    return '<div class="mecz dr b'+grupaDr(r,i)+'"><div class="kd">'+esc(m.kiedy||"")+'</div>'
+      +htmlZ(a,"a",srOd(mm,0),wOd(mm,0),wa)+htmlSrodek(mm)+htmlZ(b,"b",srOd(mm,1),wOd(mm,1),wb)+'</div>';
+  }
+  function htmlDrabinka(dz){
+    if(!USTAWIENIA.drabinka||!drab||!drab.length) return "";
+    var r=rundaDr;
+    if(r==null||r<0||r>=drab.length){
+      r=-1;
+      var s0=dz&&dz.sesje&&dz.sesje[0];
+      if(s0&&s0.mecze&&s0.mecze.length){var f=mecz(s0.mecze[0]); r=nrRundy(f.runda||s0.runda||"")}
+      if(r<0||r>=drab.length){
+        for(var i=drab.length-1;i>=0;i--){ if((drab[i].mecze||[]).some(function(m){return zawodnik(m.a||"").n&&zawodnik(m.b||"").n})){r=i;break} }
+      }
+      if(r<0) r=0;
+    }
+    var h='<div class="tytul" style="margin-top:14px"><b>Drabinka</b><small>wyniki aktualizują się automatycznie</small></div><div class="drnav">';
+    drab.forEach(function(R,i){h+='<button class="chip'+(i===r?' on':'')+'" data-dr="'+i+'">'+esc(R.nazwa||NAZWY_R[i]||("Runda "+(i+1)))+'</button>'});
+    h+='</div><div class="drab">';
+    ((drab[r]&&drab[r].mecze)||[]).forEach(function(m,i){h+=wierszDr(m,r,i)});
+    return h+'</div>';
+  }
 
   function wyborStartowy(){
     var dzis=dzienISO(new Date()), c=USTAWIENIA.dzienStartowy, cel=(c&&c!=="auto")?c:dzis;
@@ -297,6 +340,7 @@ const DNI = [
     return Math.max(dane.length-1,0);
   }
   function ruch(n){
+    rundaDr=null;
     if(USTAWIENIA.tylkoDniZMeczami){var k=idx+n; if(k<0||k>=dane.length) return; idx=k; dzienWybrany=null}
     else{
       var nowy=dodajDni(dzienWybrany||dane[idx].data,n), j=-1;
@@ -305,7 +349,7 @@ const DNI = [
     }
     rysuj();
   }
-  function dzis(){idx=wyborStartowy();dzienWybrany=null;rysuj()}
+  function dzis(){idx=wyborStartowy();dzienWybrany=null;rundaDr=null;rysuj()}
 
   function rysuj(){
     var teraz=new Date(), dzisISO=dzienISO(teraz);
@@ -333,11 +377,12 @@ const DNI = [
       });
     });
     html+='</div><div class="pasek"><span>'+(dz&&!dzienWybrany?(idx+1)+' / '+dane.length+' dni':'')+'</span>'
-      +(iso!==dzisISO?'<button id="dzis">Dziś</button>':'<span></span>')+'</div>';
+      +(iso!==dzisISO?'<button id="dzis">Dziś</button>':'<span></span>')+'</div>'+htmlDrabinka(dz);
     root.innerHTML=html;
     document.getElementById("poprz").onclick=function(){ruch(-1)};
     document.getElementById("nast").onclick=function(){ruch(1)};
     var b=document.getElementById("dzis"); if(b) b.onclick=dzis;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-dr]"),function(c){c.onclick=function(){rundaDr=+c.getAttribute("data-dr");rysuj()}});
     wysokosc();
   }
   var x0=null,y0=null;
@@ -368,7 +413,7 @@ const DNI = [
   }
   /* podgląd z panelu edycji (panel.html) */
   window.addEventListener("message",function(e){
-    if(e.data&&e.data.lndPodglad&&Array.isArray(e.data.lndPodglad)){ podglad=true; start(e.data.lndPodglad,e.data.dzien) }
+    if(e.data&&e.data.lndPodglad&&Array.isArray(e.data.lndPodglad)){ podglad=true; drab=Array.isArray(e.data.lndDrabinka)?e.data.lndDrabinka:drab; start(e.data.lndPodglad,e.data.dzien) }
   });
   var ostatniaTresc=null;
   function pobierz(odswiez){
@@ -377,6 +422,7 @@ const DNI = [
         if(podglad) return;
         if(odswiez&&t===ostatniaTresc) return;      /* bez zmian – nic nie rysuj */
         var j=JSON.parse(t); ostatniaTresc=t;
+        drab=(j&&!Array.isArray(j)&&j.drabinka)||[];
         start(Array.isArray(j)?j:j.dni,null,odswiez);
       })
       .catch(function(){ if(!odswiez&&!podglad&&!gotowy) start(DNI) });
