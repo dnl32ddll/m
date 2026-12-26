@@ -29,8 +29,8 @@ summary{cursor:pointer;font-weight:600}
 .ustaw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px;margin-top:10px}
 .ustaw label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:#5b6475}
 .ustaw label.cala{grid-column:1/-1}
-.app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px;max-width:1500px;margin:0 auto}
-@media(min-width:1150px){.app{grid-template-columns:minmax(0,1fr) 440px}.podglad{position:sticky;top:12px;align-self:start}}
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px;max-width:2100px;margin:0 auto}
+@media(min-width:1150px){.app{grid-template-columns:minmax(0,1fr) 400px}.podglad{position:sticky;top:12px;align-self:start}}
 .karta{background:#fff;border:1px solid #d5d9e0;border-radius:8px;padding:12px}
 .dzien-pola{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .dzien-pola label,.sesja-pola label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#5b6475}
@@ -38,10 +38,10 @@ summary{cursor:pointer;font-weight:600}
 .sesja{border:1px solid #c9cfda;border-radius:8px;margin-top:12px;background:#f8f9fb}
 .sesja-gl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px;background:#dfe4ee;border-radius:8px 8px 0 0}
 .sesja-gl .sp{flex:1}
-.mecze{padding:8px 10px}
-.m{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfd4de}
+.mecze{padding:8px 10px;overflow-x:auto}
+.m{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfd4de}
 .m:last-child{border-bottom:0}
-.m .r{width:105px}.m .n{flex:1 1 150px}.m .k{width:84px}.m .w{width:56px;text-align:center;font-weight:700}.m .sr{width:66px;text-align:center}.m .lk{width:54px;font-size:.8rem;padding-left:5px;padding-right:5px}
+.m input,.m .fl,.m .nr,.m .akc{flex-shrink:0}.m .r{width:100px}.m .n{flex:1 1 150px;min-width:90px;flex-shrink:1}.m .k{width:84px}.m .w{width:56px;text-align:center;font-weight:700}.m .sr{width:58px;text-align:center}.m .lk{width:48px;font-size:.8rem;padding-left:5px;padding-right:5px}
 .m img{width:18px;height:auto}
 .m .fl{width:18px;display:inline-flex}
 .m .vs{color:#8a93a3}
@@ -89,10 +89,6 @@ body.zablokowany>*:not(#brama):not(script){display:none}
   <div class="pasek" style="padding:10px 0 2px;background:none;border:0">
     <button id="b-z-github">Wczytaj z GitHuba</button>
   </div>
-  <details style="border:0;padding:6px 0"><summary>Wklej JSON</summary>
-    <textarea class="json" id="wklej" placeholder='{"dni":[ ... ]}'></textarea><br>
-    <button id="b-wklej">Wczytaj z pola</button>
-  </details>
 </details>
 
 <div class="pasek zakl" id="zakladki"><button id="z-harm" class="on">Harmonogram</button><button id="z-drab">Drabinka</button></div>
@@ -747,12 +743,6 @@ $("#b-dzien-dodaj").onclick=function(){
   M.dni.push({data:o&&/^\d{4}-/.test(o.data)?dodajDniISO(o.data,1):"",turniej:o?o.turniej:"",tv:o?o.tv:"",sesje:[{od:"20:15",tv:"",mecze:[]}]});
   sel=M.dni.length-1; zapisz(); rysuj();
 };
-$("#b-dzien-powiel").onclick=function(){
-  var d=M.dni[sel]; if(!d) return;
-  var c=JSON.parse(JSON.stringify(d)); if(/^\d{4}-/.test(c.data)) c.data=dodajDniISO(c.data,1);
-  c.sesje.forEach(function(s){s.mecze.forEach(function(m){m.wynik="";m.sr=["",""];m.link=""})});
-  M.dni.splice(sel+1,0,c); sel++; zapisz(); rysuj();
-};
 $("#b-dzien-usun").onclick=function(){
   var d=M.dni[sel]; if(!d) return;
   if(!confirm("Usunąć dzień "+d.data+" razem ze wszystkimi meczami?")) return;
@@ -796,7 +786,6 @@ $("#b-z-github").onclick=function(){
    .then(function(o){wczytaj(JSON.parse(b64dec(o.content)),"GitHub")})
    .catch(function(e){status(e.message||"Nie udało się wczytać z GitHuba.","err")});
 };
-$("#b-wklej").onclick=function(){try{wczytaj(JSON.parse($("#wklej").value),"wklejony JSON")}catch(e){status("To nie jest poprawny JSON.","err")}};
 
 /* ---------- drabinka: logika (czysta, bez DOM) ---------- */
 /*LOGIKA_START*/
