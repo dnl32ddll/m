@@ -345,7 +345,7 @@ const DNI = [
     h+='</div><div class="drab">';
     var od=r, doo=(r>=4)?drab.length-1:r;
     for(var rr=od;rr<=doo;rr++){
-      if(r>=4) h+='<div class="runda dr-h">'+esc(NAGL_R[rr]||drab[rr].nazwa)+'</div>';
+      h+='<div class="runda dr-h">'+esc(NAGL_R[rr]||drab[rr].nazwa)+'</div>';
       ((drab[rr]&&drab[rr].mecze)||[]).forEach(function(m,i){h+=wierszDr(m,rr,i)});
     }
     return h+'</div>';
