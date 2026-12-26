@@ -94,7 +94,10 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <div class="pasek zakl" id="zakladki"><button id="z-harm" class="on">Harmonogram</button><button id="z-drab">Drabinka</button></div>
 <div class="app">
   <main>
-    <div class="karta" id="karta-drab" style="display:none"><div id="drab-edytor"></div></div>
+    <div class="karta" id="karta-drab" style="display:none">
+      <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button></div>
+      <div id="wp-kod" style="display:none;margin-bottom:10px"><textarea class="json" id="wp-kod-t" readonly style="width:100%;height:130px"></textarea><div style="margin-top:4px"><button id="b-wp-kopiuj">Kopiuj kod</button> <button id="b-wp-zamknij">Zamknij</button></div></div>
+      <div id="drab-edytor"></div></div>
     <div class="karta" id="karta-harm">
       <div class="pasek" style="padding:0;border:0;background:none">
         <label>Dzień: <select id="dzien"></select></label>
@@ -513,7 +516,8 @@ var FL_INNE={
   "gb-eng":"https://emoji.discourse-cdn.com/twitter/england.png?v=12",
   "gb-sct":"https://emoji.discourse-cdn.com/twitter/scotland.png?v=12",
   "gb-wls":"https://emoji.discourse-cdn.com/twitter/wales.png?v=12",
-  "gb-nir":"https://laczynasdart.pl/wp-content/uploads/2024/02/ilrflag3.png"};
+  "gb-nir":"https://laczynasdart.pl/wp-content/uploads/2024/02/ilrflag3.png",
+  "mo":"https://s.w.org/images/core/emoji/15.1.0/svg/1f1f2-1f1f4.svg","ar":"https://s.w.org/images/core/emoji/15.1.0/svg/1f1e6-1f1f7.svg"};
 function flagaUrl(k){
   k=String(k||"").toLowerCase().trim(); if(!k) return "";
   if(FL_INNE[k]) return FL_INNE[k];
@@ -848,6 +852,31 @@ function aktualizujDrabinke(M,opcje){
   }
   return R;
 }
+/* kod HTML tabeli w stylu WordPressa (opcja awaryjna) */
+function htmlTabelaWP(D,flagaUrlF){
+  var ETYKIETY=["R1","R2","R3","R4","ĆF","PF","F"], BLOK=[4,4,2,1,0,0,0];
+  var MARK='<mark style="background-color:rgba(0, 0, 0, 0);color:#ea580c" class="has-inline-color">';
+  function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function sr2(x){x=String(x).trim().replace(".",",");return /,\d$/.test(x)?x+"0":x}
+  function kom(z,sr){
+    var u=flagaUrlF(z.k), t=(u?'<img style="width: 13px;" src="'+u+'" alt=""> ':'')+e(z.n)+(sr!==""?' ('+e(sr2(sr))+')':'');
+    return t;
+  }
+  var wiersze=[];
+  for(var r=D.length-1;r>=0;r--){
+    var czesc=[];
+    D[r].mecze.forEach(function(m,i){
+      if(!m.a.n||!m.b.n) return;
+      var maSr=m.sr&&m.sr[0]!==""&&m.sr[1]!=="";
+      var zaz=BLOK[r]&&((i/BLOK[r])|0)%2===1;
+      var w=String(m.wynik||"").trim().replace(/\s*[-–—]\s*/,":");
+      function ob(t){return zaz&&t!==""?MARK+t+'</mark>':t}
+      czesc.push('<tr><td>'+e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")")+'</td><td>'+ob(kom(m.a,maSr?m.sr[0]:""))+'</td><td>'+ob(e(w))+'</td><td>'+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
+    });
+    if(czesc.length){ if(wiersze.length) wiersze.push('<tr><td>------</td><td>------------</td><td>------</td><td>---------</td></tr>'); wiersze=wiersze.concat(czesc) }
+  }
+  return '<figure class="wp-block-table tabela-mala has-custom-css" style="font-size:16px"><table><thead><tr><th>Data, etap</th><th></th><th>Wynik</th><th></th></tr></thead><tbody>'+wiersze.join("")+'</tbody></table></figure>';
+}
 /*LOGIKA_END*/
 
 /* ---------- drabinka: edytor ---------- */
@@ -922,6 +951,15 @@ function pokazRaport(R){
   r.innerHTML='<button class="mala zam" id="raport-x">Zamknij ✕</button>'+h; r.className="on";
   $("#raport-x").onclick=function(){r.className="";r.innerHTML=""};
 }
+$("#b-wp-html").onclick=function(){
+  var t=htmlTabelaWP(M.drab,flagaUrl), a=$("#wp-kod-t");
+  a.value=t; $("#wp-kod").style.display=""; a.focus(); a.select();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status("Kod HTML tabeli wygenerowany i skopiowany do schowka.","ok")})
+   .catch(function(){status("Kod HTML tabeli wygenerowany – zaznacz go i skopiuj (Ctrl+C).","ok")});
+};
+$("#b-wp-kopiuj").onclick=function(){var a=$("#wp-kod-t");a.focus();a.select();
+  (navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).then(function(){status("Skopiowano kod HTML.","ok")}).catch(function(){try{document.execCommand("copy");status("Skopiowano kod HTML.","ok")}catch(e){status("Zaznacz kod i skopiuj (Ctrl+C).","err")}})};
+$("#b-wp-zamknij").onclick=function(){$("#wp-kod").style.display="none"};
 $("#b-aktualizuj").onclick=function(){
   var R=aktualizujDrabinke(M); zapisz(); rysuj(); rysujDrab(); pokazRaport(R);
   var zm=R.wyniki+R.linki+R.awanse+R.pary;
