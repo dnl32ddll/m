@@ -41,7 +41,7 @@ summary{cursor:pointer;font-weight:600}
 .mecze{padding:8px 10px}
 .m{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfd4de}
 .m:last-child{border-bottom:0}
-.m .r{width:105px}.m .n{flex:1 1 150px}.m .k{width:84px}.m .w{width:56px;text-align:center;font-weight:700}.m .sr{width:66px;text-align:center}.m .lk{flex:1 1 170px;min-width:140px}
+.m .r{width:105px}.m .n{flex:1 1 150px}.m .k{width:84px}.m .w{width:56px;text-align:center;font-weight:700}.m .sr{width:66px;text-align:center}.m .lk{width:54px;font-size:.8rem;padding-left:5px;padding-right:5px}
 .m img{width:18px;height:auto}
 .m .fl{width:18px;display:inline-flex}
 .m .vs{color:#8a93a3}
@@ -644,6 +644,7 @@ function wierszMeczu(s,j,m,k,n){
   var base='data-s="'+j+'" data-m="'+k+'" ';
   function fl(z,id){var u=flagaUrl(z.k);return '<span class="fl" data-fl="'+id+'">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
   return '<div class="m" data-mm="'+j+'.'+k+'"><span class="nr">'+(k+1)+'.</span>'
+   +'<input class="lk" '+base+pole("m","link",m.link,'placeholder="link" title="Link: przed wynikiem ikona „i” (INFO), po wpisaniu wyniku ikona statystyk"')+'>'
    +'<input class="r" list="dl-rundy" '+base+pole("m","runda",m.runda,'placeholder="runda"')+'>'
    +'<input class="n" list="dl-zaw" '+base+pole("m","a.n",m.a.n,'placeholder="Zawodnik 1"')+'>'
    +'<input class="k" list="dl-flagi" '+base+pole("m","a.k",m.a.k,'placeholder="flaga"')+'>'+fl(m.a,'a')
@@ -653,7 +654,6 @@ function wierszMeczu(s,j,m,k,n){
    +'<input class="w" '+base+pole("m","wynik",m.wynik,'placeholder="3-0" title="Wynik"')+'>'
    +'<input class="sr" '+base+pole("m","sr0",m.sr[0],'placeholder="śr. 1" title="Średnia zawodnika 1"')+'>'
    +'<input class="sr" '+base+pole("m","sr1",m.sr[1],'placeholder="śr. 2" title="Średnia zawodnika 2"')+'>'
-   +'<input class="lk" '+base+pole("m","link",m.link,'placeholder="link (INFO / statystyki)" title="Link: przed wynikiem ikona „i”, po wpisaniu wyniku ikona statystyk"')+'>'
    +'<span class="akc"><button class="mala" data-act="m-gora" '+base+'title="Wyżej">↑</button><button class="mala" data-act="m-dol" '+base+'title="Niżej">↓</button><button class="mala niebezp" data-act="m-usun" '+base+'title="Usuń mecz">✕</button></span></div>';
 }
 function rysuj(fokus){
@@ -869,6 +869,7 @@ function wierszDr(r,j,m){
   function fl(z,id){var u=flagaUrl(z.k);return '<span class="fl" data-fl="'+id+'">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
   function p(f,v,att){return base+'data-f="'+f+'" value="'+esc(v)+'" '+(att||'')}
   return '<div class="m" data-dj="'+j+'"><span class="nr">'+(j+1)+'.</span>'
+   +'<input class="lk" '+p("link",m.link,'placeholder="link" title="Link: przed wynikiem ikona „i” (INFO), po wpisaniu wyniku ikona statystyk"')+'>'
    +'<input class="r" '+p("kiedy",m.kiedy,'placeholder="kiedy" title="np. 27.12, 20:15"')+'>'
    +'<input class="n" list="dl-zaw" '+p("a.n",m.a.n,'placeholder="Zawodnik 1"')+'>'
    +'<input class="k" list="dl-flagi" '+p("a.k",m.a.k,'placeholder="flaga"')+'>'+fl(m.a,'a')
@@ -878,7 +879,6 @@ function wierszDr(r,j,m){
    +'<input class="w" '+p("wynik",m.wynik,'placeholder="3-0" title="Wynik"')+'>'
    +'<input class="sr" '+p("sr0",m.sr[0],'placeholder="śr. 1"')+'>'
    +'<input class="sr" '+p("sr1",m.sr[1],'placeholder="śr. 2"')+'>'
-   +'<input class="lk" '+p("link",m.link,'placeholder="link (INFO / statystyki)" title="Link: przed wynikiem ikona „i”, po wpisaniu wyniku ikona statystyk"')+'>'
    +'<span class="akc"><button class="mala niebezp" data-act="dr-czysc" '+base+'title="Wyczyść wynik i średnie">wynik ✕</button></span></div>';
 }
 function rysujDrab(){
