@@ -95,9 +95,10 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <div class="app">
   <main>
     <div class="karta" id="karta-drab" style="display:none">
-      <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button> <label style="font-size:.85rem;margin-left:8px"><input id="wp-ciemny" type="checkbox" checked> ciemne kolory jak w widżecie (style w kodzie)</label></div>
+      <div id="drab-edytor"></div>
+      <div class="pasek" style="padding:14px 0 8px;margin-top:10px;border:0;border-top:1px solid #cfd4de;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button> <label style="font-size:.85rem;margin-left:8px"><input id="wp-ciemny" type="checkbox" checked> ciemne kolory jak w widżecie (style w kodzie)</label></div>
       <div id="wp-kod" style="display:none;margin-bottom:10px"><textarea class="json" id="wp-kod-t" readonly style="width:100%;height:130px"></textarea><div style="margin-top:4px"><button id="b-wp-kopiuj">Kopiuj kod</button> <button id="b-wp-zamknij">Zamknij</button></div></div>
-      <div id="drab-edytor"></div></div>
+    </div>
     <div class="karta" id="karta-harm">
       <div class="pasek" style="padding:0;border:0;background:none">
         <label>Dzień: <select id="dzien"></select></label>
