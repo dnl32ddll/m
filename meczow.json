@@ -1,241 +1,241 @@
 {"dni":[
  {"data":"2026-12-11","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"(32) Joe Cullen|gb-eng","b":"Tommy Morris|gb-eng","wynik":"3-1","sr":["96,96","91,54"],"link":"https://laczynasdart.pl/scoreboard/122142/"},
-   {"runda":"1. runda","a":"Max Hopp|de","b":"Greg Ritchie|gb-sct","wynik":"3-2","sr":["97,73","93,94"],"link":"https://laczynasdart.pl/scoreboard/122141/"},
-   {"runda":"1. runda","a":"(1) Luke Littler|gb-eng","b":"Christian Kist|nl","wynik":"3-0","sr":["102,10","91,75"],"link":"https://laczynasdart.pl/scoreboard/122140/"},
-   {"runda":"1. runda","a":"Jeffrey de Graaf|se","b":"David Fidler|cz","wynik":"3-0","sr":["94,98","86,31"],"link":"https://laczynasdart.pl/scoreboard/122139/"}
+   {"runda":"1. runda","a":"(32) Joe Cullen|gb-eng","b":"Tommy Morris|gb-eng","wynik":"3-1","sr":["96,96","91,54"],"link":"https://laczynasdart.pl/scoreboard/122142/","godz":"20:15"},
+   {"runda":"1. runda","a":"Max Hopp|de","b":"Greg Ritchie|gb-sct","wynik":"3-2","sr":["97,73","93,94"],"link":"https://laczynasdart.pl/scoreboard/122141/","godz":"21:15"},
+   {"runda":"1. runda","a":"(1) Luke Littler|gb-eng","b":"Christian Kist|nl","wynik":"3-0","sr":["102,10","91,75"],"link":"https://laczynasdart.pl/scoreboard/122140/","godz":"22:15"},
+   {"runda":"1. runda","a":"Jeffrey de Graaf|se","b":"David Fidler|cz","wynik":"3-0","sr":["94,98","86,31"],"link":"https://laczynasdart.pl/scoreboard/122139/","godz":"23:05"}
   ]}
  ]},
  {"data":"2026-12-12","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Scott Williams|gb-eng","b":"Jeffrey de Zwaan|nl","wynik":"3-0","sr":["93,59","85,27"],"link":"https://laczynasdart.pl/scoreboard/122138/"},
-   {"runda":"1. runda","a":"(25) Cameron Menzies|gb-sct","b":"Jack Drayton|gb-eng","wynik":"0-3","sr":["88,57","89,84"],"link":"https://laczynasdart.pl/scoreboard/122137/"},
-   {"runda":"1. runda","a":"Callan Rydz|gb-eng","b":"Kaya Baysal|tr","wynik":"3-0","sr":["93,24","92,91"],"link":"https://laczynasdart.pl/scoreboard/122136/"},
-   {"runda":"1. runda","a":"(11) Wessel Nijman|nl","b":"Jamai van den Herik|nl","wynik":"3-2","sr":["95,55","93,05"],"link":"https://laczynasdart.pl/scoreboard/122135/"}
+   {"runda":"1. runda","a":"Scott Williams|gb-eng","b":"Jeffrey de Zwaan|nl","wynik":"3-0","sr":["93,59","85,27"],"link":"https://laczynasdart.pl/scoreboard/122138/","godz":"13:40"},
+   {"runda":"1. runda","a":"(25) Cameron Menzies|gb-sct","b":"Jack Drayton|gb-eng","wynik":"0-3","sr":["88,57","89,84"],"link":"https://laczynasdart.pl/scoreboard/122137/","godz":"14:40"},
+   {"runda":"1. runda","a":"Callan Rydz|gb-eng","b":"Kaya Baysal|tr","wynik":"3-0","sr":["93,24","92,91"],"link":"https://laczynasdart.pl/scoreboard/122136/","godz":"15:40"},
+   {"runda":"1. runda","a":"(11) Wessel Nijman|nl","b":"Jamai van den Herik|nl","wynik":"3-2","sr":["95,55","93,05"],"link":"https://laczynasdart.pl/scoreboard/122135/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Maik Kuivenhoven|nl","b":"Adam Sevada|us","wynik":"2-3","sr":["83,49","87,51"],"link":"https://laczynasdart.pl/scoreboard/122134/"},
-   {"runda":"1. runda","a":"(26) Niels Zonneveld|nl","b":"Gary Mawson|us","wynik":"3-0","sr":["97,73","86,42"],"link":"https://laczynasdart.pl/scoreboard/122133/"},
-   {"runda":"1. runda","a":"(8) James Wade|gb-eng","b":"Beau Greaves|gb-eng","wynik":"0-3","sr":["83,34","94,81"],"link":"https://laczynasdart.pl/scoreboard/122132/"},
-   {"runda":"1. runda","a":"Gabriel Clemens|de","b":"Mal Cuming|au","wynik":"3-2","sr":["89,86","92,18"],"link":"https://laczynasdart.pl/scoreboard/122131/"}
+   {"runda":"1. runda","a":"Maik Kuivenhoven|nl","b":"Adam Sevada|us","wynik":"2-3","sr":["83,49","87,51"],"link":"https://laczynasdart.pl/scoreboard/122134/","godz":"20:15"},
+   {"runda":"1. runda","a":"(26) Niels Zonneveld|nl","b":"Gary Mawson|us","wynik":"3-0","sr":["97,73","86,42"],"link":"https://laczynasdart.pl/scoreboard/122133/","godz":"21:15"},
+   {"runda":"1. runda","a":"(8) James Wade|gb-eng","b":"Beau Greaves|gb-eng","wynik":"0-3","sr":["83,34","94,81"],"link":"https://laczynasdart.pl/scoreboard/122132/","godz":"22:15"},
+   {"runda":"1. runda","a":"Gabriel Clemens|de","b":"Mal Cuming|au","wynik":"3-2","sr":["89,86","92,18"],"link":"https://laczynasdart.pl/scoreboard/122131/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-13","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Ian White|gb-eng","b":"Kam Weng Cheng|mo","wynik":"3-0","sr":["96,39","85,97"],"link":"https://laczynasdart.pl/scoreboard/122024/"},
-   {"runda":"1. runda","a":"Connor Scutt|gb-eng","b":"Carl Wilson|gb-eng","wynik":"3-1","sr":["100,1","80,76"],"link":"https://laczynasdart.pl/scoreboard/122025/"},
-   {"runda":"1. runda","a":"(28) Andrew Gilding|gb-eng","b":"Lok Yin Lee|hk","wynik":"3-0","sr":["96,58","84,91"],"link":"https://laczynasdart.pl/scoreboard/122026/"},
-   {"runda":"1. runda","a":"(16) Chris Dobey|gb-eng","b":"Cor Dekker|no","wynik":"2-3","sr":["96,58","91,98"],"link":"https://laczynasdart.pl/scoreboard/122027/"}
+   {"runda":"1. runda","a":"Ian White|gb-eng","b":"Kam Weng Cheng|mo","wynik":"3-0","sr":["96,39","85,97"],"link":"https://laczynasdart.pl/scoreboard/122024/","godz":"13:40"},
+   {"runda":"1. runda","a":"Connor Scutt|gb-eng","b":"Carl Wilson|gb-eng","wynik":"3-1","sr":["100,10","80,76"],"link":"https://laczynasdart.pl/scoreboard/122025/","godz":"14:40"},
+   {"runda":"1. runda","a":"(28) Andrew Gilding|gb-eng","b":"Lok Yin Lee|hk","wynik":"3-0","sr":["96,58","84,91"],"link":"https://laczynasdart.pl/scoreboard/122026/","godz":"15:40"},
+   {"runda":"1. runda","a":"(16) Chris Dobey|gb-eng","b":"Cor Dekker|no","wynik":"2-3","sr":["96,58","91,98"],"link":"https://laczynasdart.pl/scoreboard/122027/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Madars Razma|lv","b":"Paolo Nebrida|ph","wynik":"1-3","sr":["85,23","87,22"],"link":"https://laczynasdart.pl/scoreboard/122028/"},
-   {"runda":"1. runda","a":"Lukas Wenig|de","b":"Vicky Pruim|se","wynik":"3-0","sr":["82,42","75,31"],"link":"https://laczynasdart.pl/scoreboard/122029/"},
-   {"runda":"1. runda","a":"(2) Gian van Veen|nl","b":"Fred Krueger|us","wynik":"3-0","sr":["100,95","78,02"],"link":"https://laczynasdart.pl/scoreboard/122030/"},
-   {"runda":"1. runda","a":"(18) Gary Anderson|gb-sct","b":"Jurjen van der Velde|nl","wynik":"3-0","sr":["93,94","77,89"],"link":"https://laczynasdart.pl/scoreboard/122031/"}
+   {"runda":"1. runda","a":"Madars Razma|lv","b":"Paolo Nebrida|ph","wynik":"1-3","sr":["85,23","87,22"],"link":"https://laczynasdart.pl/scoreboard/122028/","godz":"20:15"},
+   {"runda":"1. runda","a":"Lukas Wenig|de","b":"Vicky Pruim|se","wynik":"3-0","sr":["82,42","75,31"],"link":"https://laczynasdart.pl/scoreboard/122029/","godz":"21:15"},
+   {"runda":"1. runda","a":"(2) Gian van Veen|nl","b":"Fred Krueger|us","wynik":"3-0","sr":["100,95","78,02"],"link":"https://laczynasdart.pl/scoreboard/122030/","godz":"22:15"},
+   {"runda":"1. runda","a":"(18) Gary Anderson|gb-sct","b":"Jurjen van der Velde|nl","wynik":"3-0","sr":["93,94","77,89"],"link":"https://laczynasdart.pl/scoreboard/122031/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-14","turniej":"MŚ PDC","tv":"C+ Sport 2 (od 20), C+ Sport 5 (od 22), Superbet","sesje":[
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Kim Huybrechts|be","b":"Haruki Muramatsu|jp","wynik":"0-3","sr":["86,93","92,46"],"link":"https://laczynasdart.pl/scoreboard/122130/"},
-   {"runda":"1. runda","a":"(24) Rob Cross|gb-eng","b":"Derek Coulson|gb-wls","wynik":"3-0","sr":["97,11","89,81"],"link":"https://laczynasdart.pl/scoreboard/122129/"},
-   {"runda":"1. runda","a":"(7) Ross Smith|gb-eng","b":"Rusty-Jake Rodriguez|at","wynik":"3-1","sr":["99,47","90,57"],"link":"https://laczynasdart.pl/scoreboard/122128/"},
-   {"runda":"1. runda","a":"Michael Smith|gb-eng","b":"Brody Klinge|au","wynik":"3-0","sr":["105,98","89,30"],"link":"https://laczynasdart.pl/scoreboard/122127/"}
+   {"runda":"1. runda","a":"Kim Huybrechts|be","b":"Haruki Muramatsu|jp","wynik":"0-3","sr":["86,93","92,46"],"link":"https://laczynasdart.pl/scoreboard/122130/","godz":"20:15"},
+   {"runda":"1. runda","a":"(24) Rob Cross|gb-eng","b":"Derek Coulson|gb-wls","wynik":"3-0","sr":["97,11","89,81"],"link":"https://laczynasdart.pl/scoreboard/122129/","godz":"21:15"},
+   {"runda":"1. runda","a":"(7) Ross Smith|gb-eng","b":"Rusty-Jake Rodriguez|at","wynik":"3-1","sr":["99,47","90,57"],"link":"https://laczynasdart.pl/scoreboard/122128/","godz":"22:15"},
+   {"runda":"1. runda","a":"Michael Smith|gb-eng","b":"Brody Klinge|au","wynik":"3-0","sr":["105,98","89,30"],"link":"https://laczynasdart.pl/scoreboard/122127/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-15","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Justin Hood|gb-eng","b":"Daniel Larsson|se","wynik":"3-1","sr":["93,60","86,80"],"link":"https://laczynasdart.pl/scoreboard/122126/"},
-   {"runda":"1. runda","a":"(31) Daryl Gurney|gb-nir","b":"Andras Borbely|hu","wynik":"3-0","sr":["88,41","82,90"],"link":"https://laczynasdart.pl/scoreboard/122125/"},
-   {"runda":"1. runda","a":"Alan Soutar|gb-sct","b":"Alexander Merkx|nl","wynik":"3-0","sr":["96,69","89,03"],"link":"https://laczynasdart.pl/scoreboard/122124/"},
-   {"runda":"1. runda","a":"(14) Ryan Searle|gb-eng","b":"Tom Sykes|gb-eng","wynik":"3-2","sr":["95,96","100,30"],"link":"https://laczynasdart.pl/scoreboard/122123/"}
+   {"runda":"1. runda","a":"Justin Hood|gb-eng","b":"Daniel Larsson|se","wynik":"3-1","sr":["93,60","86,80"],"link":"https://laczynasdart.pl/scoreboard/122126/","godz":"13:40"},
+   {"runda":"1. runda","a":"(31) Daryl Gurney|gb-nir","b":"Andras Borbely|hu","wynik":"3-0","sr":["88,41","82,90"],"link":"https://laczynasdart.pl/scoreboard/122125/","godz":"14:40"},
+   {"runda":"1. runda","a":"Alan Soutar|gb-sct","b":"Alexander Merkx|nl","wynik":"3-0","sr":["96,69","89,03"],"link":"https://laczynasdart.pl/scoreboard/122124/","godz":"15:40"},
+   {"runda":"1. runda","a":"(14) Ryan Searle|gb-eng","b":"Tom Sykes|gb-eng","wynik":"3-2","sr":["95,96","100,30"],"link":"https://laczynasdart.pl/scoreboard/122123/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Cristo Reyes|es","b":"Archie Self|gb-eng","wynik":"1-3","sr":["86,46","88,31"],"link":"https://laczynasdart.pl/scoreboard/122122/"},
-   {"runda":"1. runda","a":"James Hurrell|gb-eng","b":"Charlie Manby|gb-eng","wynik":"2-3","sr":["90,50","90,69"],"link":"https://laczynasdart.pl/scoreboard/122121/"},
-   {"runda":"1. runda","a":"(5) Jonny Clayton|gb-wls","b":"Joe Hunt|gb-eng","wynik":"2-3","sr":["93,62","87,93"],"link":"https://laczynasdart.pl/scoreboard/122120/"},
-   {"runda":"1. runda","a":"(22) Damon Heta|au","b":"Anton Oestlund|se","wynik":"3-2","sr":["92,09","86,92"],"link":"https://laczynasdart.pl/scoreboard/122119/"}
+   {"runda":"1. runda","a":"Cristo Reyes|es","b":"Archie Self|gb-eng","wynik":"1-3","sr":["86,46","88,31"],"link":"https://laczynasdart.pl/scoreboard/122122/","godz":"20:15"},
+   {"runda":"1. runda","a":"James Hurrell|gb-eng","b":"Charlie Manby|gb-eng","wynik":"2-3","sr":["90,50","90,69"],"link":"https://laczynasdart.pl/scoreboard/122121/","godz":"21:15"},
+   {"runda":"1. runda","a":"(5) Jonny Clayton|gb-wls","b":"Joe Hunt|gb-eng","wynik":"2-3","sr":["93,62","87,93"],"link":"https://laczynasdart.pl/scoreboard/122120/","godz":"22:15"},
+   {"runda":"1. runda","a":"(22) Damon Heta|au","b":"Anton Oestlund|se","wynik":"3-2","sr":["92,09","86,92"],"link":"https://laczynasdart.pl/scoreboard/122119/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-16","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Sebastian Białecki|pl","b":"Christian Perez|ph","wynik":"1-3","sr":["89,70","93,10"],"link":"https://laczynasdart.pl/scoreboard/122118/"},
-   {"runda":"1. runda","a":"Rob Owen|gb-wls","b":"David Cameron|ca","wynik":"3-0","sr":["104,01","92,53"],"link":"https://laczynasdart.pl/scoreboard/122117/"},
-   {"runda":"1. runda","a":"(17) Kevin Doets|nl","b":"Dawid Herberg|pl","wynik":"3-0","sr":["84,45","74,10"],"link":"https://laczynasdart.pl/scoreboard/122116/"},
-   {"runda":"1. runda","a":"(13) Josh Rock|gb-nir","b":"Adam Gawlas|cz","wynik":"1-3","sr":["86,97","89,90"],"link":"https://laczynasdart.pl/scoreboard/122115/"}
+   {"runda":"1. runda","a":"Sebastian Białecki|pl","b":"Christian Perez|ph","wynik":"1-3","sr":["89,70","93,10"],"link":"https://laczynasdart.pl/scoreboard/122118/","godz":"13:40"},
+   {"runda":"1. runda","a":"Rob Owen|gb-wls","b":"David Cameron|ca","wynik":"3-0","sr":["104,01","92,53"],"link":"https://laczynasdart.pl/scoreboard/122117/","godz":"14:40"},
+   {"runda":"1. runda","a":"(17) Kevin Doets|nl","b":"Dawid Herberg|pl","wynik":"3-0","sr":["84,45","74,10"],"link":"https://laczynasdart.pl/scoreboard/122116/","godz":"15:40"},
+   {"runda":"1. runda","a":"(13) Josh Rock|gb-nir","b":"Adam Gawlas|cz","wynik":"1-3","sr":["86,97","89,90"],"link":"https://laczynasdart.pl/scoreboard/122115/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Karel Sedlacek|cz","b":"David Munyua|ke","wynik":"3-0","sr":["80,93","76,27"],"link":"https://laczynasdart.pl/scoreboard/122114/"},
-   {"runda":"1. runda","a":"Raymond van Barneveld|nl","b":"Gemma Hayter|gb-eng","wynik":"3-1","sr":["84,73","72,82"],"link":"https://laczynasdart.pl/scoreboard/122113/"},
-   {"runda":"1. runda","a":"(4) Luke Humphries|gb-eng","b":"Owen Bates|gb-eng","wynik":"3-0","sr":["96,76","91,84"],"link":"https://laczynasdart.pl/scoreboard/122112/"},
-   {"runda":"1. runda","a":"(30) Niko Springer|de","b":"Tom Bissell|gb-eng","wynik":"3-2","sr":["91,25","84,55"],"link":"https://laczynasdart.pl/scoreboard/122111/"}
+   {"runda":"1. runda","a":"Karel Sedlacek|cz","b":"David Munyua|ke","wynik":"3-0","sr":["80,93","76,27"],"link":"https://laczynasdart.pl/scoreboard/122114/","godz":"20:15"},
+   {"runda":"1. runda","a":"Raymond van Barneveld|nl","b":"Gemma Hayter|gb-eng","wynik":"3-1","sr":["84,73","72,82"],"link":"https://laczynasdart.pl/scoreboard/122113/","godz":"21:15"},
+   {"runda":"1. runda","a":"(4) Luke Humphries|gb-eng","b":"Owen Bates|gb-eng","wynik":"3-0","sr":["96,76","91,84"],"link":"https://laczynasdart.pl/scoreboard/122112/","godz":"22:15"},
+   {"runda":"1. runda","a":"(30) Niko Springer|de","b":"Tom Bissell|gb-eng","wynik":"3-2","sr":["91,25","84,55"],"link":"https://laczynasdart.pl/scoreboard/122111/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-17","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Mensur Suljović|at","b":"Stef Kosters|nl","wynik":"3-0","sr":["88,20","81,74"],"link":"https://laczynasdart.pl/scoreboard/122110/"},
-   {"runda":"1. runda","a":"Ritchie Edhouse|gb-eng","b":"Darius Labanauskas|lt","wynik":"3-1","sr":["92,25","88,36"],"link":"https://laczynasdart.pl/scoreboard/122109/"},
-   {"runda":"1. runda","a":"(23) Dirk van Duijvenbode|nl","b":"Rudie van Staden|za","wynik":"3-1","sr":["88,92","88,83"],"link":"https://laczynasdart.pl/scoreboard/122108/"},
-   {"runda":"1. runda","a":"(10) Stephen Bunting|gb-eng","b":"Motomu Sakai|jp","wynik":"3-0","sr":["86,20","82,87"],"link":"https://laczynasdart.pl/scoreboard/122107/"}
+   {"runda":"1. runda","a":"Mensur Suljović|at","b":"Stef Kosters|nl","wynik":"3-0","sr":["88,20","81,74"],"link":"https://laczynasdart.pl/scoreboard/122110/","godz":"13:40"},
+   {"runda":"1. runda","a":"Ritchie Edhouse|gb-eng","b":"Darius Labanauskas|lt","wynik":"3-1","sr":["92,25","88,36"],"link":"https://laczynasdart.pl/scoreboard/122109/","godz":"14:40"},
+   {"runda":"1. runda","a":"(23) Dirk van Duijvenbode|nl","b":"Rudie van Staden|za","wynik":"3-1","sr":["88,92","88,83"],"link":"https://laczynasdart.pl/scoreboard/122108/","godz":"15:40"},
+   {"runda":"1. runda","a":"(10) Stephen Bunting|gb-eng","b":"Motomu Sakai|jp","wynik":"3-0","sr":["86,20","82,87"],"link":"https://laczynasdart.pl/scoreboard/122107/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Bradley Brooks|gb-eng","b":"Paul Krohne|de","wynik":"3-2","sr":["82,68","83,13"],"link":"https://laczynasdart.pl/scoreboard/122106/"},
-   {"runda":"1. runda","a":"(20) Jermaine Wattimena|nl","b":"Jesus Salate|ar","wynik":"3-0","sr":["91,94","88,25"],"link":"https://laczynasdart.pl/scoreboard/122105/"},
-   {"runda":"1. runda","a":"(3) Gerwyn Price|gb-wls","b":"Raymond Smith|au","wynik":"2-3","sr":["90,11","92,52"],"link":"https://laczynasdart.pl/scoreboard/122104/"},
-   {"runda":"1. runda","a":"Ricky Evans|gb-eng","b":"Darryl Pilgrim|gb-eng","wynik":"3-0","sr":["88,27","86,10"],"link":"https://laczynasdart.pl/scoreboard/122103/"}
+   {"runda":"1. runda","a":"Bradley Brooks|gb-eng","b":"Paul Krohne|de","wynik":"3-2","sr":["82,68","83,13"],"link":"https://laczynasdart.pl/scoreboard/122106/","godz":"20:15"},
+   {"runda":"1. runda","a":"(20) Jermaine Wattimena|nl","b":"Jesus Salate|ar","wynik":"3-0","sr":["91,94","88,25"],"link":"https://laczynasdart.pl/scoreboard/122105/","godz":"21:15"},
+   {"runda":"1. runda","a":"(3) Gerwyn Price|gb-wls","b":"Raymond Smith|au","wynik":"2-3","sr":["90,11","92,52"],"link":"https://laczynasdart.pl/scoreboard/122104/","godz":"22:15"},
+   {"runda":"1. runda","a":"Ricky Evans|gb-eng","b":"Darryl Pilgrim|gb-eng","wynik":"3-0","sr":["88,27","86,10"],"link":"https://laczynasdart.pl/scoreboard/122103/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-18","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Brendan Dolan|ie","b":"Ryuta Arihara|jp","wynik":"2-3","sr":["91,28","90,99"],"link":"https://laczynasdart.pl/scoreboard/122102/"},
-   {"runda":"1. runda","a":"(27) Ryan Joyce|gb-eng","b":"Leon Weber|de","wynik":"3-2","sr":["89,49","81,87"],"link":"https://laczynasdart.pl/scoreboard/122101/"},
-   {"runda":"1. runda","a":"Peter Wright|gb-sct","b":"Henry Coates|gb-eng","wynik":"1-3","sr":["89,00","99,17"],"link":"https://laczynasdart.pl/scoreboard/122100/"},
-   {"runda":"1. runda","a":"(12) Martin Schindler|de","b":"Mario Vandenbogaerde|be","wynik":"3-1","sr":["95,98","86,41"],"link":"https://laczynasdart.pl/scoreboard/122099/"}
+   {"runda":"1. runda","a":"Brendan Dolan|ie","b":"Ryuta Arihara|jp","wynik":"2-3","sr":["91,28","90,99"],"link":"https://laczynasdart.pl/scoreboard/122102/","godz":"13:40"},
+   {"runda":"1. runda","a":"(27) Ryan Joyce|gb-eng","b":"Leon Weber|de","wynik":"3-2","sr":["89,49","81,87"],"link":"https://laczynasdart.pl/scoreboard/122101/","godz":"14:40"},
+   {"runda":"1. runda","a":"Peter Wright|gb-sct","b":"Henry Coates|gb-eng","wynik":"1-3","sr":["89,00","99,17"],"link":"https://laczynasdart.pl/scoreboard/122100/","godz":"15:40"},
+   {"runda":"1. runda","a":"(12) Martin Schindler|de","b":"Mario Vandenbogaerde|be","wynik":"3-1","sr":["95,98","86,41"],"link":"https://laczynasdart.pl/scoreboard/122099/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Mickey Mansell|ie","b":"Cam Crabtree|gb-eng","wynik":"0-3","sr":["84,27","86,80"],"link":"https://laczynasdart.pl/scoreboard/122098/"},
-   {"runda":"1. runda","a":"Keane Barry|ie","b":"Fallon Sherrock|gb-eng","wynik":"3-1","sr":["94,46","85,28"],"link":"https://laczynasdart.pl/scoreboard/122097/"},
-   {"runda":"1. runda","a":"(6) Michael van Gerwen|nl","b":"Jose Marques|pt","wynik":"3-0","sr":["96,19","93,96"],"link":"https://laczynasdart.pl/scoreboard/122096/"},
-   {"runda":"1. runda","a":"(29) William O’Connor|ie","b":"Lihao Wen|cn","wynik":"3-0","sr":["95,53","85,17"],"link":"https://laczynasdart.pl/scoreboard/122095/"}
+   {"runda":"1. runda","a":"Mickey Mansell|ie","b":"Cam Crabtree|gb-eng","wynik":"0-3","sr":["84,27","86,80"],"link":"https://laczynasdart.pl/scoreboard/122098/","godz":"20:15"},
+   {"runda":"1. runda","a":"Keane Barry|ie","b":"Fallon Sherrock|gb-eng","wynik":"3-1","sr":["94,46","85,28"],"link":"https://laczynasdart.pl/scoreboard/122097/","godz":"21:15"},
+   {"runda":"1. runda","a":"(6) Michael van Gerwen|nl","b":"Jose Marques|pt","wynik":"3-0","sr":["96,19","93,96"],"link":"https://laczynasdart.pl/scoreboard/122096/","godz":"22:15"},
+   {"runda":"1. runda","a":"(29) William O’Connor|ie","b":"Lihao Wen|cn","wynik":"3-0","sr":["95,53","85,17"],"link":"https://laczynasdart.pl/scoreboard/122095/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-19","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"1. runda","a":"Richard Veenstra|nl","b":"Man Lok Leung|hk","wynik":"0-3","sr":["86,48","90,23"],"link":"https://laczynasdart.pl/scoreboard/122094/"},
-   {"runda":"1. runda","a":"Dave Chisnall|gb-eng","b":"Lisa Ashton|gb-eng","wynik":"3-0","sr":["88,32","80,43"],"link":"https://laczynasdart.pl/scoreboard/122093/"},
-   {"runda":"1. runda","a":"(21) Krzysztof Ratajski|pl","b":"Jim Long|ca","wynik":"3-0","sr":["97,48","88,33"],"link":"https://laczynasdart.pl/scoreboard/122092/"},
-   {"runda":"1. runda","a":"(15) Danny Noppert|nl","b":"Brayden Hall|ca","wynik":"3-2","sr":["93,19","83,63"],"link":"https://laczynasdart.pl/scoreboard/122091/"}
+   {"runda":"1. runda","a":"Richard Veenstra|nl","b":"Man Lok Leung|hk","wynik":"0-3","sr":["86,48","90,23"],"link":"https://laczynasdart.pl/scoreboard/122094/","godz":"13:40"},
+   {"runda":"1. runda","a":"Dave Chisnall|gb-eng","b":"Lisa Ashton|gb-eng","wynik":"3-0","sr":["88,32","80,43"],"link":"https://laczynasdart.pl/scoreboard/122093/","godz":"14:40"},
+   {"runda":"1. runda","a":"(21) Krzysztof Ratajski|pl","b":"Jim Long|ca","wynik":"3-0","sr":["97,48","88,33"],"link":"https://laczynasdart.pl/scoreboard/122092/","godz":"15:40"},
+   {"runda":"1. runda","a":"(15) Danny Noppert|nl","b":"Brayden Hall|ca","wynik":"3-2","sr":["93,19","83,63"],"link":"https://laczynasdart.pl/scoreboard/122091/","godz":"16:40"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"1. runda","a":"Mike de Decker|be","b":"Nitin Kumar|in","wynik":"2-3","sr":["84,54","85,88"],"link":"https://laczynasdart.pl/scoreboard/122090/"},
-   {"runda":"1. runda","a":"Ricardo Pietreczko|de","b":"Daniel Klose|de","wynik":"3-0","sr":["92,34","89,43"],"link":"https://laczynasdart.pl/scoreboard/122089/"},
-   {"runda":"1. runda","a":"(9) Nathan Aspinall|gb-eng","b":"Jimmy van Schie|nl","wynik":"3-1","sr":["104,56","94,95"],"link":"https://laczynasdart.pl/scoreboard/122088/"},
-   {"runda":"1. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Ben Robb|nz","wynik":"3-1","sr":["97,54","85,96"],"link":"https://laczynasdart.pl/scoreboard/122087/"}
+   {"runda":"1. runda","a":"Mike de Decker|be","b":"Nitin Kumar|in","wynik":"2-3","sr":["84,54","85,88"],"link":"https://laczynasdart.pl/scoreboard/122090/","godz":"20:15"},
+   {"runda":"1. runda","a":"Ricardo Pietreczko|de","b":"Daniel Klose|de","wynik":"3-0","sr":["92,34","89,43"],"link":"https://laczynasdart.pl/scoreboard/122089/","godz":"21:15"},
+   {"runda":"1. runda","a":"(9) Nathan Aspinall|gb-eng","b":"Jimmy van Schie|nl","wynik":"3-1","sr":["104,56","94,95"],"link":"https://laczynasdart.pl/scoreboard/122088/","godz":"22:15"},
+   {"runda":"1. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Ben Robb|nz","wynik":"3-1","sr":["97,54","85,96"],"link":"https://laczynasdart.pl/scoreboard/122087/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-20","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"Cor Dekker|no","b":"Ian White|gb-eng","wynik":"3-1","sr":["88,08","88,76"],"link":"https://laczynasdart.pl/scoreboard/122086/"},
-   {"runda":"2. runda","a":"(28) Andrew Gilding|gb-eng","b":"Haruki Muramatsu|jp","wynik":"3-1","sr":["92,60","90,11"],"link":"https://laczynasdart.pl/scoreboard/122085/"},
-   {"runda":"2. runda","a":"Jack Drayton|gb-eng","b":"Jeffrey de Graaf|se","wynik":"3-2","sr":["99,12","91,79"],"link":"https://laczynasdart.pl/scoreboard/122084/"},
-   {"runda":"2. runda","a":"(32) Joe Cullen|gb-eng","b":"Scott Williams|gb-eng","wynik":"0-3","sr":["96,34","93,85"],"link":"https://laczynasdart.pl/scoreboard/122083/"}
+   {"runda":"2. runda","a":"Cor Dekker|no","b":"Ian White|gb-eng","wynik":"3-1","sr":["88,08","88,76"],"link":"https://laczynasdart.pl/scoreboard/122086/","godz":"13:45"},
+   {"runda":"2. runda","a":"(28) Andrew Gilding|gb-eng","b":"Haruki Muramatsu|jp","wynik":"3-1","sr":["92,60","90,11"],"link":"https://laczynasdart.pl/scoreboard/122085/","godz":"14:45"},
+   {"runda":"2. runda","a":"Jack Drayton|gb-eng","b":"Jeffrey de Graaf|se","wynik":"3-2","sr":["99,12","91,79"],"link":"https://laczynasdart.pl/scoreboard/122084/","godz":"15:45"},
+   {"runda":"2. runda","a":"(32) Joe Cullen|gb-eng","b":"Scott Williams|gb-eng","wynik":"0-3","sr":["96,34","93,85"],"link":"https://laczynasdart.pl/scoreboard/122083/","godz":"16:45"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"2. runda","a":"(17) Kevin Doets|nl","b":"Connor Scutt|gb-eng","wynik":"3-1","sr":["100,3","94,03"],"link":"https://laczynasdart.pl/scoreboard/122082/"},
-   {"runda":"2. runda","a":"Beau Greaves|gb-eng","b":"Gabriel Clemens|de","wynik":"3-2","sr":["97,88","89,59"],"link":"https://laczynasdart.pl/scoreboard/122081/"},
-   {"runda":"2. runda","a":"(1) Luke Littler|gb-eng","b":"Adam Sevada|us","wynik":"3-0","sr":["96,09","87,84"],"link":"https://laczynasdart.pl/scoreboard/122080/"},
-   {"runda":"2. runda","a":"(20) Jermaine Wattimena|nl","b":"Ricky Evans|gb-eng","wynik":"3-0","sr":["89,56","88,19"],"link":"https://laczynasdart.pl/scoreboard/122079/"}
+   {"runda":"2. runda","a":"(17) Kevin Doets|nl","b":"Connor Scutt|gb-eng","wynik":"3-1","sr":["100,30","94,03"],"link":"https://laczynasdart.pl/scoreboard/122082/","godz":"20:15"},
+   {"runda":"2. runda","a":"Beau Greaves|gb-eng","b":"Gabriel Clemens|de","wynik":"3-2","sr":["97,88","89,59"],"link":"https://laczynasdart.pl/scoreboard/122081/","godz":"21:15"},
+   {"runda":"2. runda","a":"(1) Luke Littler|gb-eng","b":"Adam Sevada|us","wynik":"3-0","sr":["96,09","87,84"],"link":"https://laczynasdart.pl/scoreboard/122080/","godz":"22:15"},
+   {"runda":"2. runda","a":"(20) Jermaine Wattimena|nl","b":"Ricky Evans|gb-eng","wynik":"3-0","sr":["89,56","88,19"],"link":"https://laczynasdart.pl/scoreboard/122079/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-21","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"(29) William O’Connor|ie","b":"Ritchie Edhouse|gb-eng","wynik":"2-3","sr":["95,21","95,48"],"link":"https://laczynasdart.pl/scoreboard/122078/"},
-   {"runda":"2. runda","a":"(21) Krzysztof Ratajski|pl","b":"Christian Perez|ph","wynik":"3-1","sr":["93,76","84,28"],"link":"https://laczynasdart.pl/scoreboard/122077/"},
-   {"runda":"2. runda","a":"Adam Gawlas|cz","b":"Charlie Manby|gb-eng","wynik":"3-1","sr":["94,95","94,38"],"link":"https://laczynasdart.pl/scoreboard/122076/"},
-   {"runda":"2. runda","a":"(24) Rob Cross|gb-eng","b":"Ricardo Pietreczko|de","wynik":"3-0","sr":["98,36","88,47"],"link":"https://laczynasdart.pl/scoreboard/122075/"}
+   {"runda":"2. runda","a":"(29) William O’Connor|ie","b":"Ritchie Edhouse|gb-eng","wynik":"2-3","sr":["95,21","95,48"],"link":"https://laczynasdart.pl/scoreboard/122078/","godz":"13:45"},
+   {"runda":"2. runda","a":"(21) Krzysztof Ratajski|pl","b":"Christian Perez|ph","wynik":"3-1","sr":["93,76","84,28"],"link":"https://laczynasdart.pl/scoreboard/122077/","godz":"14:45"},
+   {"runda":"2. runda","a":"Adam Gawlas|cz","b":"Charlie Manby|gb-eng","wynik":"3-1","sr":["94,95","94,38"],"link":"https://laczynasdart.pl/scoreboard/122076/","godz":"15:45"},
+   {"runda":"2. runda","a":"(24) Rob Cross|gb-eng","b":"Ricardo Pietreczko|de","wynik":"3-0","sr":["98,36","88,47"],"link":"https://laczynasdart.pl/scoreboard/122075/","godz":"16:45"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"2. runda","a":"(12) Martin Schindler|de","b":"Karel Sedlacek|cz","wynik":"3-0","sr":["94,88","94,88"],"link":"https://laczynasdart.pl/scoreboard/122074/"},
-   {"runda":"2. runda","a":"Joe Hunt|gb-eng","b":"Archie Self|gb-eng","wynik":"2-3","sr":["96,13","96,00"],"link":"https://laczynasdart.pl/scoreboard/122073/"},
-   {"runda":"2. runda","a":"(4) Luke Humphries|gb-eng","b":"Bradley Brooks|gb-eng","wynik":"3-0","sr":["98,58","90,79"],"link":"https://laczynasdart.pl/scoreboard/122072/"},
-   {"runda":"2. runda","a":"(9) Nathan Aspinall|gb-eng","b":"Callan Rydz|gb-eng","wynik":"1-3","sr":["97,09","90,96"],"link":"https://laczynasdart.pl/scoreboard/122071/"}
+   {"runda":"2. runda","a":"(12) Martin Schindler|de","b":"Karel Sedlacek|cz","wynik":"3-0","sr":["94,88","94,88"],"link":"https://laczynasdart.pl/scoreboard/122074/","godz":"20:15"},
+   {"runda":"2. runda","a":"Joe Hunt|gb-eng","b":"Archie Self|gb-eng","wynik":"2-3","sr":["96,13","96,00"],"link":"https://laczynasdart.pl/scoreboard/122073/","godz":"21:15"},
+   {"runda":"2. runda","a":"(4) Luke Humphries|gb-eng","b":"Bradley Brooks|gb-eng","wynik":"3-0","sr":["98,58","90,79"],"link":"https://laczynasdart.pl/scoreboard/122072/","godz":"22:15"},
+   {"runda":"2. runda","a":"(9) Nathan Aspinall|gb-eng","b":"Callan Rydz|gb-eng","wynik":"1-3","sr":["97,09","90,96"],"link":"https://laczynasdart.pl/scoreboard/122071/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-22","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"(31) Daryl Gurney|gb-nir","b":"Mensur Suljović|at","wynik":"3-2","sr":["96,40","96,33"],"link":"https://laczynasdart.pl/scoreboard/122070/"},
-   {"runda":"2. runda","a":"(26) Niels Zonneveld|nl","b":"Paolo Nebrida|ph","wynik":"3-2","sr":["88,24","86,58"],"link":"https://laczynasdart.pl/scoreboard/122069/"},
-   {"runda":"2. runda","a":"(15) Danny Noppert|nl","b":"Justin Hood|gb-eng","wynik":"1-3","sr":["94,35","97,18"],"link":"https://laczynasdart.pl/scoreboard/122068/"},
-   {"runda":"2. runda","a":"(10) Stephen Bunting|gb-eng","b":"Lukas Wenig|de","wynik":"3-0","sr":["93,19","83,81"],"link":"https://laczynasdart.pl/scoreboard/122067/"}
+   {"runda":"2. runda","a":"(31) Daryl Gurney|gb-nir","b":"Mensur Suljović|at","wynik":"3-2","sr":["96,40","96,33"],"link":"https://laczynasdart.pl/scoreboard/122070/","godz":"13:45"},
+   {"runda":"2. runda","a":"(26) Niels Zonneveld|nl","b":"Paolo Nebrida|ph","wynik":"3-2","sr":["88,24","86,58"],"link":"https://laczynasdart.pl/scoreboard/122069/","godz":"14:45"},
+   {"runda":"2. runda","a":"(15) Danny Noppert|nl","b":"Justin Hood|gb-eng","wynik":"1-3","sr":["94,35","97,18"],"link":"https://laczynasdart.pl/scoreboard/122068/","godz":"15:45"},
+   {"runda":"2. runda","a":"(10) Stephen Bunting|gb-eng","b":"Lukas Wenig|de","wynik":"3-0","sr":["93,19","83,81"],"link":"https://laczynasdart.pl/scoreboard/122067/","godz":"16:45"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"2. runda","a":"(23) Dirk van Duijvenbode|nl","b":"Raymond van Barneveld|nl","wynik":"1-3","sr":["93,54","93,33"],"link":"https://laczynasdart.pl/scoreboard/122066/"},
-   {"runda":"2. runda","a":"(18) Gary Anderson|gb-sct","b":"Michael Smith|gb-eng","wynik":"3-0","sr":["98,18","89,25"],"link":"https://laczynasdart.pl/scoreboard/122065/"},
-   {"runda":"2. runda","a":"(2) Gian van Veen|nl","b":"Henry Coates|gb-eng","wynik":"3-0","sr":["103,64","92,78"],"link":"https://laczynasdart.pl/scoreboard/122064/"},
-   {"runda":"2. runda","a":"(7) Ross Smith|gb-eng","b":"Rob Owen|gb-wls","wynik":"3-1","sr":["102,00","92,35"],"link":"https://laczynasdart.pl/scoreboard/122063/"}
+   {"runda":"2. runda","a":"(23) Dirk van Duijvenbode|nl","b":"Raymond van Barneveld|nl","wynik":"1-3","sr":["93,54","93,33"],"link":"https://laczynasdart.pl/scoreboard/122066/","godz":"20:15"},
+   {"runda":"2. runda","a":"(18) Gary Anderson|gb-sct","b":"Michael Smith|gb-eng","wynik":"3-0","sr":["98,18","89,25"],"link":"https://laczynasdart.pl/scoreboard/122065/","godz":"21:15"},
+   {"runda":"2. runda","a":"(2) Gian van Veen|nl","b":"Henry Coates|gb-eng","wynik":"3-0","sr":["103,64","92,78"],"link":"https://laczynasdart.pl/scoreboard/122064/","godz":"22:15"},
+   {"runda":"2. runda","a":"(7) Ross Smith|gb-eng","b":"Rob Owen|gb-wls","wynik":"3-1","sr":["102,00","92,35"],"link":"https://laczynasdart.pl/scoreboard/122063/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-23","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"2. runda","a":"(30) Niko Springer|de","b":"Ryuta Arihara|jp","wynik":"3-1","sr":["92,99","88,75"],"link":"https://laczynasdart.pl/scoreboard/122045/"},
-   {"runda":"2. runda","a":"(27) Ryan Joyce|gb-eng","b":"Nitin Kumar|in","wynik":"3-0","sr":["88,82","78,84"],"link":"https://laczynasdart.pl/scoreboard/122044/"},
-   {"runda":"2. runda","a":"Raymond Smith|au","b":"Alan Soutar|gb-sct","wynik":"2-3","sr":["88,70","89,35"],"link":"https://laczynasdart.pl/scoreboard/122043/"},
-   {"runda":"2. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Man Lok Leung|hk","wynik":"2-3","sr":["93,35","92,84"],"link":"https://laczynasdart.pl/scoreboard/122042/"}
+   {"runda":"2. runda","a":"(30) Niko Springer|de","b":"Ryuta Arihara|jp","wynik":"3-1","sr":["92,99","88,75"],"link":"https://laczynasdart.pl/scoreboard/122045/","godz":"13:45"},
+   {"runda":"2. runda","a":"(27) Ryan Joyce|gb-eng","b":"Nitin Kumar|in","wynik":"3-0","sr":["88,82","78,84"],"link":"https://laczynasdart.pl/scoreboard/122044/","godz":"14:45"},
+   {"runda":"2. runda","a":"Raymond Smith|au","b":"Alan Soutar|gb-sct","wynik":"2-3","sr":["88,70","89,35"],"link":"https://laczynasdart.pl/scoreboard/122043/","godz":"15:45"},
+   {"runda":"2. runda","a":"(19) Luke Woodhouse|gb-eng","b":"Man Lok Leung|hk","wynik":"2-3","sr":["93,35","92,84"],"link":"https://laczynasdart.pl/scoreboard/122042/","godz":"16:45"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"2. runda","a":"(11) Wessel Nijman|nl","b":"Max Hopp|de","wynik":"0-3","sr":["91,32","100,64"],"link":"https://laczynasdart.pl/scoreboard/122041/"},
-   {"runda":"2. runda","a":"(14) Ryan Searle|gb-eng","b":"Cam Crabtree|gb-eng","wynik":"1-3","sr":["93,88","91,23"],"link":"https://laczynasdart.pl/scoreboard/122040/"},
-   {"runda":"2. runda","a":"(6) Michael van Gerwen|nl","b":"Keane Barry|ie","wynik":"3-1","sr":["97,61","99,73"],"link":"https://laczynasdart.pl/scoreboard/122039/"},
-   {"runda":"2. runda","a":"(22) Damon Heta|au","b":"Dave Chisnall|gb-eng","wynik":"1-3","sr":["87,98","94,96"],"link":"https://laczynasdart.pl/scoreboard/122038/"}
+   {"runda":"2. runda","a":"(11) Wessel Nijman|nl","b":"Max Hopp|de","wynik":"0-3","sr":["91,32","100,64"],"link":"https://laczynasdart.pl/scoreboard/122041/","godz":"20:15"},
+   {"runda":"2. runda","a":"(14) Ryan Searle|gb-eng","b":"Cam Crabtree|gb-eng","wynik":"1-3","sr":["93,88","91,23"],"link":"https://laczynasdart.pl/scoreboard/122040/","godz":"21:15"},
+   {"runda":"2. runda","a":"(6) Michael van Gerwen|nl","b":"Keane Barry|ie","wynik":"3-1","sr":["97,61","99,73"],"link":"https://laczynasdart.pl/scoreboard/122039/","godz":"22:15"},
+   {"runda":"2. runda","a":"(22) Damon Heta|au","b":"Dave Chisnall|gb-eng","wynik":"1-3","sr":["87,98","94,96"],"link":"https://laczynasdart.pl/scoreboard/122038/","godz":"23:15"}
   ]}
  ]},
  {"data":"2026-12-27","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"3. runda","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl","link":"https://laczynasdart.pl/scoreboard/122182/"},
-   {"runda":"3. runda","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl","link":"https://laczynasdart.pl/scoreboard/122183/"},
-   {"runda":"3. runda","a":"Callan Rydz|gb-eng","b":"(24) Rob Cross|gb-eng","link":"https://laczynasdart.pl/scoreboard/122184/"}
+   {"runda":"3. runda","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl","link":"https://laczynasdart.pl/scoreboard/122182/","godz":"13:45"},
+   {"runda":"3. runda","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl","link":"https://laczynasdart.pl/scoreboard/122183/","godz":"15:00"},
+   {"runda":"3. runda","a":"Callan Rydz|gb-eng","b":"(24) Rob Cross|gb-eng","link":"https://laczynasdart.pl/scoreboard/122184/","godz":"16:15"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"3. runda","a":"(12) Martin Schindler|de","b":"(21) Krzysztof Ratajski|pl","link":"https://laczynasdart.pl/scoreboard/122185/"},
-   {"runda":"3. runda","a":"Beau Greaves|gb-eng","b":"Jack Drayton|gb-eng","link":"https://laczynasdart.pl/scoreboard/122186/"},
-   {"runda":"3. runda","a":"(1) Luke Littler|gb-eng","b":"Scott Williams|gb-eng","link":"https://laczynasdart.pl/scoreboard/122187/"}
+   {"runda":"3. runda","a":"(12) Martin Schindler|de","b":"(21) Krzysztof Ratajski|pl","link":"https://laczynasdart.pl/scoreboard/122185/","godz":"20:15"},
+   {"runda":"3. runda","a":"Beau Greaves|gb-eng","b":"Jack Drayton|gb-eng","link":"https://laczynasdart.pl/scoreboard/122186/","godz":"21:30"},
+   {"runda":"3. runda","a":"(1) Luke Littler|gb-eng","b":"Scott Williams|gb-eng","link":"https://laczynasdart.pl/scoreboard/122187/","godz":"22:45"}
   ]}
  ]},
  {"data":"2026-12-28","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"3. runda","a":"Alan Soutar|gb-sct","b":"(30) Niko Springer|de","link":"https://laczynasdart.pl/scoreboard/122188/"},
-   {"runda":"3. runda","a":"Archie Self|gb-eng","b":"(28) Andrew Gilding|gb-eng","link":"https://laczynasdart.pl/scoreboard/122189/"},
-   {"runda":"3. runda","a":"Justin Hood|gb-eng","b":"(18) Gary Anderson|gb-sct","link":"https://laczynasdart.pl/scoreboard/122190/"}
+   {"runda":"3. runda","a":"Alan Soutar|gb-sct","b":"(30) Niko Springer|de","link":"https://laczynasdart.pl/scoreboard/122188/","godz":"13:45"},
+   {"runda":"3. runda","a":"Archie Self|gb-eng","b":"(28) Andrew Gilding|gb-eng","link":"https://laczynasdart.pl/scoreboard/122189/","godz":"15:00"},
+   {"runda":"3. runda","a":"Justin Hood|gb-eng","b":"(18) Gary Anderson|gb-sct","link":"https://laczynasdart.pl/scoreboard/122190/","godz":"16:15"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"3. runda","a":"(7) Ross Smith|gb-eng","b":"(26) Niels Zonneveld|nl","link":"https://laczynasdart.pl/scoreboard/122191/"},
-   {"runda":"3. runda","a":"(4) Luke Humphries|gb-eng","b":"Ritchie Edhouse|gb-eng","link":"https://laczynasdart.pl/scoreboard/122192/"},
-   {"runda":"3. runda","a":"(2) Gian van Veen|nl","b":"(31) Daryl Gurney|gb-nir","link":"https://laczynasdart.pl/scoreboard/122193/"}
+   {"runda":"3. runda","a":"(7) Ross Smith|gb-eng","b":"(26) Niels Zonneveld|nl","link":"https://laczynasdart.pl/scoreboard/122191/","godz":"20:15"},
+   {"runda":"3. runda","a":"(4) Luke Humphries|gb-eng","b":"Ritchie Edhouse|gb-eng","link":"https://laczynasdart.pl/scoreboard/122192/","godz":"21:30"},
+   {"runda":"3. runda","a":"(2) Gian van Veen|nl","b":"(31) Daryl Gurney|gb-nir","link":"https://laczynasdart.pl/scoreboard/122193/","godz":"22:45"}
   ]}
  ]},
  {"data":"2026-12-29","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"3. runda","a":"Cam Crabtree|gb-eng","b":"Man Lok Leung|hk","link":"https://laczynasdart.pl/scoreboard/122194/"},
-   {"runda":"3. runda","a":"Max Hopp|de","b":"Dave Chisnall|gb-eng","link":"https://laczynasdart.pl/scoreboard/122195/"},
-   {"runda":"3. runda","a":"(10) Stephen Bunting|gb-eng","b":"Raymond van Barneveld|nl","link":"https://laczynasdart.pl/scoreboard/122196/"}
+   {"runda":"3. runda","a":"Cam Crabtree|gb-eng","b":"Man Lok Leung|hk","link":"https://laczynasdart.pl/scoreboard/122194/","godz":"13:45"},
+   {"runda":"3. runda","a":"Max Hopp|de","b":"Dave Chisnall|gb-eng","link":"https://laczynasdart.pl/scoreboard/122195/","godz":"15:00"},
+   {"runda":"3. runda","a":"(10) Stephen Bunting|gb-eng","b":"Raymond van Barneveld|nl","link":"https://laczynasdart.pl/scoreboard/122196/","godz":"16:15"}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"3. runda","a":"(6) Michael van Gerwen|nl","b":"(27) Ryan Joyce|gb-eng","link":"https://laczynasdart.pl/scoreboard/122197/"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"}
+   {"runda":"3. runda","a":"(6) Michael van Gerwen|nl","b":"(27) Ryan Joyce|gb-eng","link":"https://laczynasdart.pl/scoreboard/122197/","godz":"20:15"},
+   {"runda":"1/8 finału","a":"","b":""},
+   {"runda":"1/8 finału","a":"","b":""}
   ]}
  ]},
  {"data":"2026-12-30","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"4. runda","a":"TBA","b":"TBA"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"}
+   {"runda":"1/8 finału","a":"","b":""},
+   {"runda":"1/8 finału","a":"","b":""},
+   {"runda":"1/8 finału","a":"","b":""}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"4. runda","a":"TBA","b":"TBA"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"},
-   {"runda":"4. runda","a":"TBA","b":"TBA"}
+   {"runda":"1/8 finału","a":"","b":""},
+   {"runda":"1/8 finału","a":"","b":""},
+   {"runda":"1/8 finału","a":"","b":""}
   ]}
  ]},
  {"data":"2027-01-01","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"},
-   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"}
+   {"runda":"Ćwierćfinały","a":"","b":""},
+   {"runda":"Ćwierćfinały","a":"","b":""}
   ]},
   {"od":"20:15","mecze":[
-   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"},
-   {"runda":"Ćwierćfinał","a":"TBA","b":"TBA"}
+   {"runda":"Ćwierćfinały","a":"","b":""},
+   {"runda":"Ćwierćfinały","a":"","b":""}
   ]}
  ]},
  {"data":"2027-01-02","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"20:45","mecze":[
-   {"runda":"Półfinał","a":"TBA","b":"TBA"},
-   {"runda":"Półfinał","a":"TBA","b":"TBA"}
+   {"runda":"Półfinały","a":"","b":""},
+   {"runda":"Półfinały","a":"","b":""}
   ]}
  ]},
  {"data":"2027-01-03","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"21:15","mecze":[
-   {"runda":"FINAŁ","a":"TBA","b":"TBA"}
+   {"runda":"Finał","a":"","b":""}
   ]}
  ]}
 ],
@@ -358,23 +358,23 @@
   {"kiedy":"29.12, 20:15","a":"(6) Michael van Gerwen|nl","b":"(27) Ryan Joyce|gb-eng","link":"https://laczynasdart.pl/scoreboard/122197/"},
   {"kiedy":"29.12, 15:00","a":"Max Hopp|de","b":"Dave Chisnall|gb-eng","link":"https://laczynasdart.pl/scoreboard/122195/"}
  ]},
- {"nazwa":"4. runda","mecze":[
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""},
-  {"kiedy":"29-30.12, TBA","a":"","b":""}
+ {"nazwa":"1/8 finału","mecze":[
+  {"kiedy":"29.12, TBA","a":"","b":""},
+  {"kiedy":"29.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""},
+  {"kiedy":"30.12, TBA","a":"","b":""}
  ]},
- {"nazwa":"Ćwierćfinał","mecze":[
+ {"nazwa":"Ćwierćfinały","mecze":[
   {"kiedy":"01.01, TBA","a":"","b":""},
   {"kiedy":"01.01, TBA","a":"","b":""},
   {"kiedy":"01.01, TBA","a":"","b":""},
   {"kiedy":"01.01, TBA","a":"","b":""}
  ]},
- {"nazwa":"Półfinał","mecze":[
+ {"nazwa":"Półfinały","mecze":[
   {"kiedy":"02.01, TBA","a":"","b":""},
   {"kiedy":"02.01, TBA","a":"","b":""}
  ]},
