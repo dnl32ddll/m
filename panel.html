@@ -871,7 +871,9 @@ function htmlTabelaWP(D,flagaUrlF){
       var zaz=BLOK[r]&&((i/BLOK[r])|0)%2===1;
       var w=String(m.wynik||"").trim().replace(/\s*[-–—]\s*/,":");
       function ob(t){return zaz&&t!==""?MARK+t+'</mark>':t}
-      czesc.push('<tr><td>'+e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")")+'</td><td>'+ob(kom(m.a,maSr?m.sr[0]:""))+'</td><td>'+ob(e(w))+'</td><td>'+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
+      var etyk=e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")"), lk=String(m.link||"").trim();
+      if(/^https?:\/\/\S+$/i.test(lk)) etyk='<a href="'+e(lk).replace(/"/g,"&quot;")+'">'+etyk+'</a>';
+      czesc.push('<tr><td>'+etyk+'</td><td>'+ob(kom(m.a,maSr?m.sr[0]:""))+'</td><td>'+ob(e(w))+'</td><td>'+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
     });
     if(czesc.length){ if(wiersze.length) wiersze.push('<tr><td>------</td><td>------------</td><td>------</td><td>---------</td></tr>'); wiersze=wiersze.concat(czesc) }
   }
