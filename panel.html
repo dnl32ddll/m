@@ -48,7 +48,7 @@ summary{cursor:pointer;font-weight:600}
 .m .nr{width:22px;color:#8a93a3;text-align:right;font-size:.8rem}
 .m .akc{display:flex;gap:3px;margin-left:auto}
 .opis{font-size:.75rem;color:#6b7385;margin:2px 0 4px}
-iframe{width:100%;border:0;display:block;background:#0b2a5b;border-radius:8px;min-height:200px}
+iframe{width:100%;border:0;display:block;background:#051935;border-radius:8px;min-height:200px}
 .podglad h3{margin:0 0 8px;font-size:.95rem}
 textarea.json{width:100%;height:130px;font-family:Consolas,monospace;font-size:.8rem}
 .pusto{padding:20px;text-align:center;color:#6b7385}
@@ -690,7 +690,10 @@ function podglad(){
 }
 window.addEventListener("message",function(e){
   var f=$("#pod");
-  if(e.source===f.contentWindow&&e.data&&e.data.lndWidget==="mecze") f.style.height=e.data.height+"px";
+  if(e.source===f.contentWindow&&e.data&&e.data.lndWidget==="mecze"){
+    f.style.height=e.data.height+"px";
+    $("#pod-info").textContent=e.data.wersja>=2?"Podgląd używa pliku „"+U.widzet+"” z tego samego folderu co panel.":"⚠ Podgląd używa STAREJ wersji pliku „"+U.widzet+"” (bez drabinki). Wgraj nowy index.html do tego samego folderu co panel i odśwież stronę (Ctrl+F5).";
+  }
 });
 
 /* ---------- zdarzenia edytora ---------- */
