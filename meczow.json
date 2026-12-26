@@ -171,8 +171,8 @@
  ]},
  {"data":"2026-12-27","turniej":"MŚ PDC","tv":"CANAL+ Sport 5, Superbet","sesje":[
   {"od":"13:45","mecze":[
-   {"runda":"3. runda","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl","wynik":"3-0","sr":["23,32","32,31"]},
-   {"runda":"3. runda","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl","wynik":"4-0","sr":["100,00","99,11"]},
+   {"runda":"3. runda","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl"},
+   {"runda":"3. runda","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl"},
    {"runda":"3. runda","a":"Callan Rydz|gb-eng","b":"(24) Rob Cross|gb-eng"}
   ]},
   {"od":"20:15","mecze":[
@@ -342,11 +342,11 @@
  ]},
  {"nazwa":"3. runda","mecze":[
   {"kiedy":"27.12, 22:45","a":"(1) Luke Littler|gb-eng","b":"Scott Williams|gb-eng"},
-  {"kiedy":"27.12, 15:00","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl","wynik":"4-0","sr":["100,00","99,11"]},
+  {"kiedy":"27.12, 15:00","a":"Cor Dekker|no","b":"(17) Kevin Doets|nl"},
   {"kiedy":"27.12, 21:30","a":"Beau Greaves|gb-eng","b":"Jack Drayton|gb-eng"},
   {"kiedy":"27.12, 16:15","a":"Callan Rydz|gb-eng","b":"(24) Rob Cross|gb-eng"},
   {"kiedy":"28.12, 21:30","a":"(4) Luke Humphries|gb-eng","b":"Ritchie Edhouse|gb-eng"},
-  {"kiedy":"27.12, 13:45","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl","wynik":"3-0","sr":["23,32","32,31"]},
+  {"kiedy":"27.12, 13:45","a":"Adam Gawlas|cz","b":"(20) Jermaine Wattimena|nl"},
   {"kiedy":"28.12, 15:00","a":"Archie Self|gb-eng","b":"(28) Andrew Gilding|gb-eng"},
   {"kiedy":"27.12, 20:15","a":"(12) Martin Schindler|de","b":"(21) Krzysztof Ratajski|pl"},
   {"kiedy":"28.12, 22:45","a":"(2) Gian van Veen|nl","b":"(31) Daryl Gurney|gb-nir"},
@@ -359,9 +359,9 @@
   {"kiedy":"29.12, 15:00","a":"Max Hopp|de","b":"Dave Chisnall|gb-eng"}
  ]},
  {"nazwa":"4. runda","mecze":[
-  {"kiedy":"","a":"","b":"Cor Dekker|no"},
   {"kiedy":"","a":"","b":""},
-  {"kiedy":"","a":"","b":"Adam Gawlas|cz"},
+  {"kiedy":"","a":"","b":""},
+  {"kiedy":"","a":"","b":""},
   {"kiedy":"","a":"","b":""},
   {"kiedy":"","a":"","b":""},
   {"kiedy":"","a":"","b":""},
