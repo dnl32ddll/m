@@ -30,7 +30,7 @@ summary{cursor:pointer;font-weight:600}
 .ustaw label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:#5b6475}
 .ustaw label.cala{grid-column:1/-1}
 .app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px;max-width:2100px;margin:0 auto}
-@media(min-width:1150px){.app{grid-template-columns:minmax(0,1fr) 400px}.podglad{position:sticky;top:12px;align-self:start}}
+@media(min-width:1150px){.app{width:90%;grid-template-columns:minmax(0,1fr) 360px}.podglad{position:sticky;top:12px;align-self:start}}
 .karta{background:#fff;border:1px solid #d5d9e0;border-radius:8px;padding:12px}
 .dzien-pola{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .dzien-pola label,.sesja-pola label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#5b6475}
@@ -41,7 +41,7 @@ summary{cursor:pointer;font-weight:600}
 .mecze{padding:8px 10px;overflow-x:auto}
 .m{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfd4de}
 .m:last-child{border-bottom:0}
-.m input,.m .fl,.m .nr,.m .akc{flex-shrink:0}.m .r{width:100px}.m .n{flex:1 1 150px;min-width:90px;flex-shrink:1}.m .k{width:84px}.m .w{width:56px;text-align:center;font-weight:700}.m .sr{width:58px;text-align:center}.m .lk{width:48px;font-size:.8rem;padding-left:5px;padding-right:5px}
+.m input,.m .fl,.m .nr,.m .akc{flex-shrink:0}.m .r{width:96px}.m .n{flex:0 1 200px;min-width:100px}.m .k{width:86px}.m .w{width:54px;text-align:center;font-weight:700}.m .sr{width:62px;text-align:center}.m .lk{flex:1 1 120px;min-width:80px;font-size:.8rem;padding-left:6px;padding-right:6px}
 .m img{width:18px;height:auto}
 .m .fl{width:18px;display:inline-flex}
 .m .vs{color:#8a93a3}
@@ -99,7 +99,6 @@ body.zablokowany>*:not(#brama):not(script){display:none}
       <div class="pasek" style="padding:0;border:0;background:none">
         <label>Dzień: <select id="dzien"></select></label>
         <button id="b-dzien-dodaj">+ Dzień</button>
-        <button id="b-dzien-powiel">Powiel dzień</button>
         <button id="b-dzien-usun" class="niebezp">Usuń dzień</button>
       </div>
       <div id="edytor"></div>
