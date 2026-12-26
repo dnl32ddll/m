@@ -19,7 +19,7 @@
   --tekst-2:#9fb0cc;
   --akcent:#ca1f3b;           /* czerwień z logo: aktywny przycisk rundy */
   --godz:#7fb0ff;             /* godziny sesji i strzałki */
-  --polak:#ff8fa3;            /* kolor nazwiska polskiego zawodnika (flaga pl) */
+  --polak-tlo:rgba(202,31,59,.42); /* podświetlenie meczu z polskim zawodnikiem (flaga pl) */
   --live:#d93025;
   --linia:#1d3f70;
   --linia-2:#2d578f;
@@ -65,10 +65,7 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
 .mecz.dr.b1{background:var(--karta-2)}
 .kd{color:var(--tekst-2);font-size:.75rem;white-space:nowrap}
 .z.wy .nm{font-weight:700}
-.z.lo{opacity:.55}
-.z.pl .nm{color:var(--polak)}
-.mecz.pl{box-shadow:inset 3px 0 0 var(--akcent)}
-.vs.ma .wynik{display:inline-block;min-width:54px;text-align:center;background:var(--naglowek);border:1px solid var(--linia-2);border-radius:6px;padding:2px 10px;font-size:1rem;letter-spacing:.03em}
+.mecz.pl,.mecz.dr.pl{background-image:linear-gradient(var(--polak-tlo),var(--polak-tlo))}
 .z .nm.tba{color:var(--tekst-2);font-weight:400}
 .drnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
 .chip{font:inherit;font-size:.78rem;border:1px solid var(--linia);background:var(--chip);color:var(--tekst);border-radius:14px;padding:3px 10px;cursor:pointer}
@@ -310,7 +307,7 @@ const DNI = [
   function htmlZ(z,kl,sr,sc,w){
     var u=flaga(z.k), im=u?'<img src="'+u+'" alt="">':'', nm='<span class="nm'+(z.n?'':' tba')+'">'+esc(z.n||"TBA")+'</span>',
         extra=(sr!==""?'<span class="sr">('+esc(liczba(sr))+')</span>':'')+(sc!==""?'<span class="sc">'+esc(sc)+'</span>':'');
-    return '<div class="z '+kl+(w===true?' wy':w==="l"?' lo':'')+(String(z.k||"").toLowerCase()==="pl"?' pl':'')+'">'+im+nm+extra+'</div>';
+    return '<div class="z '+kl+(w?' wy':'')+'">'+im+nm+extra+'</div>';
   }
 
   var root=document.getElementById("w"), dane=[], idx=0, dzienWybrany=null, drab=[], rundaDr=null, widokPodgl=null;
@@ -323,7 +320,7 @@ const DNI = [
   function grupaDr(r,i){return r<=3?((i>>2)&1):0}
   function wierszDr(m,r,i){
     var a=zawodnik(m.a||""), b=zawodnik(m.b||""), p=podziel(m.wynik);
-    var wa=!p?false:(+p[0]>+p[1]?true:(+p[0]<+p[1]?"l":false)), wb=!p?false:(+p[1]>+p[0]?true:(+p[1]<+p[0]?"l":false));
+    var wa=!!(p&&+p[0]>+p[1]), wb=!!(p&&+p[1]>+p[0]);
     var sr=m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr:null, mm={wynik:m.wynik||"",sr:sr};
     return '<div class="mecz dr b'+grupaDr(r,i)+jestPolak(a,b)+'"><div class="kd">'+esc(m.kiedy||"")+'</div>'
       +htmlZ(a,"a",srOd(mm,0),wOd(mm,0),wa)+htmlSrodek(mm)+htmlZ(b,"b",srOd(mm,1),wOd(mm,1),wb)+'</div>';
@@ -400,8 +397,7 @@ const DNI = [
       (s.mecze||[]).forEach(function(l){
         var m=mecz(l), r=m.runda||s.runda||"";
         if(r!==ostR||USTAWIENIA.rundaPrzyKazdymMeczu){ if(r) html+='<div class="runda">'+esc(r)+'</div>'; ostR=r }
-        var pw=podziel(m.wynik), wa=!pw?false:(+pw[0]>+pw[1]?true:(+pw[0]<+pw[1]?"l":false)), wb=!pw?false:(+pw[1]>+pw[0]?true:(+pw[1]<+pw[0]?"l":false));
-        html+='<div class="mecz'+jestPolak(m.a,m.b)+'">'+htmlZ(m.a,"a",srOd(m,0),wOd(m,0),wa)+htmlSrodek(m)+htmlZ(m.b,"b",srOd(m,1),wOd(m,1),wb)+'</div>';
+        html+='<div class="mecz'+jestPolak(m.a,m.b)+'">'+htmlZ(m.a,"a",srOd(m,0),wOd(m,0))+htmlSrodek(m)+htmlZ(m.b,"b",srOd(m,1),wOd(m,1))+'</div>';
       });
     });
     html+='</div><div class="pasek"><span>'+(dz&&!dzienWybrany?(idx+1)+' / '+dane.length+' dni':'')+'</span>'
