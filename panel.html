@@ -95,7 +95,7 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <div class="app">
   <main>
     <div class="karta" id="karta-drab" style="display:none">
-      <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button></div>
+      <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button> <label style="font-size:.85rem;margin-left:8px"><input id="wp-ciemny" type="checkbox" checked> ciemne kolory jak w widżecie (style w kodzie)</label></div>
       <div id="wp-kod" style="display:none;margin-bottom:10px"><textarea class="json" id="wp-kod-t" readonly style="width:100%;height:130px"></textarea><div style="margin-top:4px"><button id="b-wp-kopiuj">Kopiuj kod</button> <button id="b-wp-zamknij">Zamknij</button></div></div>
       <div id="drab-edytor"></div></div>
     <div class="karta" id="karta-harm">
@@ -853,9 +853,10 @@ function aktualizujDrabinke(M,opcje){
   return R;
 }
 /* kod HTML tabeli w stylu WordPressa (opcja awaryjna) */
-function htmlTabelaWP(D,flagaUrlF){
+function htmlTabelaWP(D,flagaUrlF,ciemny){
   var ETYKIETY=["R1","R2","R3","R4","ĆF","PF","F"], BLOK=[4,4,2,1,0,0,0];
-  var MARK='<mark style="background-color:rgba(0, 0, 0, 0);color:#ea580c" class="has-inline-color">';
+  var MARK='<mark style="background-color:rgba(0, 0, 0, 0);color:'+(ciemny?'inherit':'#ea580c')+'" class="has-inline-color">';
+  var BR='border:1px solid #1d3f70;', STD=ciemny?' style="background:#0a2243;color:#eef1f6;'+BR+'"':'', STZ=ciemny?' style="background:#0e2c55;color:#eef1f6;'+BR+'"':'';
   function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
   function sr2(x){x=String(x).trim().replace(".",",");return /,\d$/.test(x)?x+"0":x}
   function kom(z,sr){
@@ -871,13 +872,14 @@ function htmlTabelaWP(D,flagaUrlF){
       var zaz=BLOK[r]&&((i/BLOK[r])|0)%2===1;
       var w=String(m.wynik||"").trim().replace(/\s*[-–—]\s*/,":");
       function ob(t){return zaz&&t!==""?MARK+t+'</mark>':t}
-      var etyk=e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")"), lk=String(m.link||"").trim();
-      if(/^https?:\/\/\S+$/i.test(lk)) etyk='<a href="'+e(lk).replace(/"/g,"&quot;")+'">'+etyk+'</a>';
-      czesc.push('<tr><td>'+etyk+'</td><td>'+ob(kom(m.a,maSr?m.sr[0]:""))+'</td><td>'+ob(e(w))+'</td><td>'+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
+      var etyk=e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")"), lk=String(m.link||"").trim(), td='<td'+(zaz?STZ:STD)+'>';
+      if(/^https?:\/\/\S+$/i.test(lk)) etyk='<a href="'+e(lk).replace(/"/g,"&quot;")+'"'+(ciemny?' style="color:#7fb0ff"':'')+'>'+etyk+'</a>';
+      czesc.push('<tr>'+td+etyk+'</td>'+td+ob(kom(m.a,maSr?m.sr[0]:""))+'</td>'+td+ob(e(w))+'</td>'+td+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
     });
-    if(czesc.length){ if(wiersze.length) wiersze.push('<tr><td>------</td><td>------------</td><td>------</td><td>---------</td></tr>'); wiersze=wiersze.concat(czesc) }
+    if(czesc.length){ if(wiersze.length){ var ts='<td'+STD+'>'; wiersze.push('<tr>'+ts+'------</td>'+ts+'------------</td>'+ts+'------</td>'+ts+'---------</td></tr>') } wiersze=wiersze.concat(czesc) }
   }
-  return '<figure class="wp-block-table tabela-mala has-custom-css" style="font-size:16px"><table><thead><tr><th>Data, etap</th><th></th><th>Wynik</th><th></th></tr></thead><tbody>'+wiersze.join("")+'</tbody></table></figure>';
+  var TH=ciemny?' style="background:#02122a;color:#eef1f6;border:1px solid #1d3f70;border-bottom:2px solid #2d578f"':'';
+  return '<figure class="wp-block-table tabela-mala has-custom-css" style="font-size:16px"><table'+(ciemny?' style="background:#0a2243;color:#eef1f6;border-collapse:collapse"':'')+'><thead><tr><th'+TH+'>Data, etap</th><th'+TH+'></th><th'+TH+'>Wynik</th><th'+TH+'></th></tr></thead><tbody>'+wiersze.join("")+'</tbody></table></figure>';
 }
 /*LOGIKA_END*/
 
@@ -954,7 +956,7 @@ function pokazRaport(R){
   $("#raport-x").onclick=function(){r.className="";r.innerHTML=""};
 }
 $("#b-wp-html").onclick=function(){
-  var t=htmlTabelaWP(M.drab,flagaUrl), a=$("#wp-kod-t");
+  var t=htmlTabelaWP(M.drab,flagaUrl,$("#wp-ciemny").checked), a=$("#wp-kod-t");
   a.value=t; $("#wp-kod").style.display=""; a.focus(); a.select();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status("Kod HTML tabeli wygenerowany i skopiowany do schowka.","ok")})
    .catch(function(){status("Kod HTML tabeli wygenerowany – zaznacz go i skopiuj (Ctrl+C).","ok")});
