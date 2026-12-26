@@ -70,8 +70,6 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <header>
   <h1>Panel meczów</h1>
   <button id="b-aktualizuj" class="glowny" title="Przenosi wyniki z harmonogramu do drabinki, awansuje zwycięzców i wstawia nowe pary do harmonogramu">Aktualizuj drabinkę</button>
-  <button id="b-kopiuj">Kopiuj JSON</button>
-  <button id="b-pobierz">Pobierz meczow.json</button>
   <button id="b-publikuj" class="glowny">Opublikuj na GitHubie</button>
 </header>
 <div id="status"></div>
@@ -90,9 +88,6 @@ body.zablokowany>*:not(#brama):not(script){display:none}
   </div>
   <div class="pasek" style="padding:10px 0 2px;background:none;border:0">
     <button id="b-z-github">Wczytaj z GitHuba</button>
-    <button id="b-z-pliku">Wczytaj z pliku…</button>
-    <input id="plik" type="file" accept=".json,application/json" hidden>
-    <button id="b-z-serwera">Wczytaj meczow.json z tego samego folderu</button>
   </div>
   <details style="border:0;padding:6px 0"><summary>Wklej JSON</summary>
     <textarea class="json" id="wklej" placeholder='{"dni":[ ... ]}'></textarea><br>
@@ -796,17 +791,6 @@ $("#b-z-github").onclick=function(){
    .then(function(o){wczytaj(JSON.parse(b64dec(o.content)),"GitHub")})
    .catch(function(e){status(e.message||"Nie udało się wczytać z GitHuba.","err")});
 };
-$("#b-z-pliku").onclick=function(){$("#plik").click()};
-$("#plik").onchange=function(){
-  var f=this.files[0]; if(!f) return; var r=new FileReader();
-  r.onload=function(){try{wczytaj(JSON.parse(r.result),"plik "+f.name)}catch(e){status("To nie jest poprawny plik JSON.","err")}};
-  r.readAsText(f); this.value="";
-};
-$("#b-z-serwera").onclick=function(){
-  czytajU(); var p=U.sciezka.split("/").pop();
-  fetch(p+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){wczytaj(j,p)})
-   .catch(function(){status("Nie można odczytać pliku z folderu (przeglądarka blokuje to przy otwarciu pliku z dysku). Użyj „Wczytaj z pliku…” albo „Wczytaj z GitHuba”.","err")});
-};
 $("#b-wklej").onclick=function(){try{wczytaj(JSON.parse($("#wklej").value),"wklejony JSON")}catch(e){status("To nie jest poprawny JSON.","err")}};
 
 /* ---------- drabinka: logika (czysta, bez DOM) ---------- */
@@ -951,16 +935,6 @@ $("#b-aktualizuj").onclick=function(){
 
 /* ---------- wyjście ---------- */
 function przedWyjsciem(){var bl=sprawdz(); if(bl.length){status("Popraw przed zapisem: "+bl.slice(0,3).join(" ")+(bl.length>3?" (+"+(bl.length-3)+" więcej)":""),"err");return false} return true}
-$("#b-kopiuj").onclick=function(){
-  if(!przedWyjsciem()) return; var t=toJSON();
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status("Skopiowano JSON do schowka.","ok")})
-   .catch(function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");status("Skopiowano JSON do schowka.","ok")}catch(e){status("Nie udało się skopiować – użyj „Pobierz”.","err")}a.remove()});
-};
-$("#b-pobierz").onclick=function(){
-  if(!przedWyjsciem()) return; czytajU();
-  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([toJSON()],{type:"application/json"}));
-  a.download=U.sciezka.split("/").pop(); document.body.appendChild(a); a.click(); a.remove(); status("Pobrano plik "+a.download+".","ok");
-};
 $("#b-publikuj").onclick=function(){
   czytajU(); if(!przedWyjsciem()) return;
   if(!/^[^/\s]+\/[^/\s]+$/.test(U.repo)) return status("Wpisz repozytorium w ustawieniach, np. konto/nazwa.","err");
