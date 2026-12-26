@@ -14,6 +14,10 @@ button{font:inherit;cursor:pointer;border:1px solid #9aa3b2;background:#fff;bord
 button:hover{background:#e6ebf5}
 button.glowny{background:#2563eb;color:#fff;border-color:#2563eb}
 button.glowny:hover{background:#1d4fc0}
+#b-reset{background:#c62828;color:#fff;border-color:#c62828;font-weight:700}
+#b-reset:hover{background:#a31f1f}
+#b-baza{background:#e6f1ff;color:#0b2a5b;border-color:#bcd7ff}
+#b-baza:hover{background:#d3e6ff}
 button.niebezp{color:#b3261e}
 button.mala{padding:3px 8px}
 input,select,textarea{font:inherit;border:1px solid #b6bcc8;border-radius:5px;padding:5px 7px;background:#fff;min-width:0;color:#1c2434}
@@ -41,7 +45,13 @@ summary{cursor:pointer;font-weight:600}
 .mecze{padding:8px 10px;overflow-x:auto}
 .m{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;padding:6px 0;border-bottom:1px dashed #cfd4de}
 .m:last-child{border-bottom:0}
-.m input,.m .fl,.m .nr,.m .akc{flex-shrink:0}.m .r{width:96px}.m .n{flex:0 1 200px;min-width:100px}.m .k{width:86px}.m .w{width:54px;text-align:center;font-weight:700}.m .sr{width:62px;text-align:center}.m .lk{flex:1 1 120px;min-width:80px;font-size:.8rem;padding-left:6px;padding-right:6px}
+.m input,.m .fl,.m .nr,.m .akc{flex-shrink:0}.m .r{width:96px}.m .n{flex:0 1 200px;min-width:100px}.m .k{width:86px}.m .w{width:54px;text-align:center;font-weight:700}.m .sr{width:62px;text-align:center}.m .lk{flex:0 1 90px;min-width:60px;font-size:.8rem;padding-left:6px;padding-right:6px}.m .gd{width:58px;text-align:center;font-size:.85rem;padding-left:4px;padding-right:4px}
+.mk{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;padding:7px 10px;margin:4px 0;background:#eceff4;border:1px solid #d5d9e0;border-radius:6px;color:#2b3345;font-size:.9rem}
+.mk .nr{width:22px;color:#8a93a3;text-align:right;font-size:.8rem}.mk .sp{flex:1}.mk .vs{color:#8a93a3}.mk img{width:18px;height:auto}.mk .fl{display:inline-flex;vertical-align:middle;width:18px}
+.mk-g{font-weight:700;width:44px}.mk-r{width:96px;color:#5b6475;font-size:.8rem}.mk-p{display:inline-flex;gap:5px;align-items:center;min-width:150px}.mk-w{font-weight:700;min-width:34px;text-align:center}.mk-sr{color:#5b6475;font-size:.8rem}.mk-l{color:#1d5fd1;font-size:.78rem}
+.mk select{font-size:.8rem}
+input[readonly]{background:#eceff4;color:#5b6475}
+.m input[readonly]{background:#eceff4;color:#5b6475;cursor:not-allowed}
 .m img{width:18px;height:auto}
 .m .fl{width:18px;display:inline-flex}
 .m .vs{color:#8a93a3}
@@ -69,8 +79,10 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <div id="brama"><form id="brama-f" autocomplete="off"><input id="brama-h" type="password" aria-label=" " autofocus></form></div>
 <header>
   <h1>Panel meczów</h1>
-  <button id="b-aktualizuj" class="glowny" title="Przenosi wyniki z harmonogramu do drabinki, awansuje zwycięzców i wstawia nowe pary do harmonogramu">Aktualizuj dane z harmonogramu do drabinki</button>
+  <button id="b-aktualizuj" class="glowny" title="Buduje harmonogram z drabinki: mecze z terminem trafiają do właściwych dni, ułożone chronologicznie. Sesje i kanały TV ustawiasz w harmonogramie.">Aktualizuj dane do harmonogramu z drabinki</button>
   <button id="b-publikuj" class="glowny">Opublikuj na GitHubie</button>
+  <button id="b-reset" title="Czyści wszystkie dane turnieju w panelu (plik na GitHubie zmieni się dopiero po publikacji)">Zresetuj turniej</button>
+  <button id="b-baza" title="Przeglądanie i edycja bazy zawodników (nazwisko → flaga)">Baza zawodników</button>
 </header>
 <div id="status"></div>
 <div id="raport"></div>
@@ -78,7 +90,7 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <details id="ustawienia">
   <summary>Ustawienia publikacji i wczytywania</summary>
   <div class="ustaw">
-    <label>Repozytorium (konto/nazwa)<input id="u-repo" placeholder="dnl32ddll/m"></label>
+    <label>Repozytorium (konto/nazwa)<input id="u-repo" placeholder="dnl32ddll/bambam"></label>
     <label>Gałąź<input id="u-galaz" placeholder="main"></label>
     <label>Ścieżka pliku z danymi<input id="u-sciezka" placeholder="meczow.json"></label>
     <label>Plik widżetu (do podglądu)<input id="u-widzet" placeholder="index.html"></label>
@@ -91,26 +103,26 @@ body.zablokowany>*:not(#brama):not(script){display:none}
   </div>
 </details>
 
-<div class="pasek zakl" id="zakladki"><button id="z-harm" class="on">Harmonogram</button><button id="z-drab">Drabinka</button></div>
+<div class="pasek zakl" id="zakladki"><button id="z-drab" class="on">Drabinka</button><button id="z-harm">Harmonogram</button></div>
 <div class="app">
   <main>
-    <div class="karta" id="karta-drab" style="display:none">
+    <div class="karta" id="karta-drab">
       <div id="drab-edytor"></div>
       <div class="pasek" style="padding:14px 0 8px;margin-top:10px;border:0;border-top:1px solid #cfd4de;background:none"><button id="b-wp-html" title="Awaryjnie: odtwarza kod HTML tabeli z WordPressa na podstawie drabinki z panelu">Generuj kod HTML tabeli (WordPress)</button> <label style="font-size:.85rem;margin-left:8px"><input id="wp-ciemny" type="checkbox" checked> ciemne kolory jak w widżecie (style w kodzie)</label></div>
       <div id="wp-kod" style="display:none;margin-bottom:10px"><textarea class="json" id="wp-kod-t" readonly style="width:100%;height:130px"></textarea><div style="margin-top:4px"><button id="b-wp-kopiuj">Kopiuj kod</button> <button id="b-wp-zamknij">Zamknij</button></div></div>
     </div>
-    <div class="karta" id="karta-harm">
+    <div class="karta" id="karta-harm" style="display:none">
       <div class="pasek" style="padding:0;border:0;background:none">
         <label>Dzień: <select id="dzien"></select></label>
-        <button id="b-dzien-dodaj">+ Dzień</button>
         <button id="b-dzien-usun" class="niebezp">Usuń dzień</button>
+        <label style="margin-left:14px">Nazwa turnieju (dla wszystkich dni): <input id="turniej" placeholder="MŚ PDC" style="width:200px"></label>
       </div>
       <div id="edytor"></div>
     </div>
   </main>
   <aside class="podglad karta">
     <h3>Podgląd na żywo</h3>
-    <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button class="mala on" id="pw-mecze">Mecze</button><button class="mala" id="pw-drab">Drabinka</button></div>
+    <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button class="mala" id="pw-mecze">Mecze</button><button class="mala on" id="pw-drab">Drabinka</button></div>
     <iframe id="pod" title="Podgląd widżetu"></iframe>
     <p class="opis" id="pod-info"></p>
   </aside>
@@ -119,6 +131,15 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <datalist id="dl-zaw"></datalist>
 <datalist id="dl-flagi"></datalist>
 <datalist id="dl-rundy"></datalist>
+<div id="baza-okno" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:50;align-items:flex-start;justify-content:center;padding:30px 10px;overflow:auto">
+  <div style="background:#fff;border-radius:8px;max-width:580px;width:100%;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><b style="flex:1">Baza zawodników <span id="baza-licznik" style="font-weight:400;color:#6b7385"></span></b><button id="baza-zamknij">Zamknij</button></div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><input id="baza-nowy-n" placeholder="Imię Nazwisko" style="flex:1 1 180px"><input id="baza-nowy-k" list="dl-flagi" placeholder="flaga" style="width:90px"><button id="baza-dodaj" class="glowny">Dodaj</button><button id="baza-z-danych" title="Dopisuje do bazy zawodników z flagami z bieżącego harmonogramu i drabinki, których jeszcze w niej nie ma">Dodaj z danych turnieju</button></div>
+    <input id="baza-szukaj" placeholder="Szukaj…" style="width:100%;margin-bottom:8px">
+    <div id="baza-lista" style="max-height:52vh;overflow:auto;border:1px solid #d5d9e0;border-radius:6px"></div>
+    <p class="opis" id="baza-info"></p>
+  </div>
+</div>
 
 <script>
 /* dane początkowe (kopia aktualnego meczow.json) */
@@ -519,6 +540,41 @@ var FL_INNE={
   "gb-wls":"https://emoji.discourse-cdn.com/twitter/wales.png?v=12",
   "gb-nir":"https://laczynasdart.pl/wp-content/uploads/2024/02/ilrflag3.png",
   "mo":"https://s.w.org/images/core/emoji/15.1.0/svg/1f1f2-1f1f4.svg","ar":"https://s.w.org/images/core/emoji/15.1.0/svg/1f1e6-1f1f7.svg"};
+/* ---------- baza zawodników: nazwisko -> kod kraju (niezależnie od rozstawienia); źródło prawdy: plik zawodnicy.json ---------- */
+var LSZ="lnd-panel-zawodnicy-v2", LSZZ="lnd-panel-zawodnicy-zmiany-v2", LSZ1="lnd-panel-zawodnicy-v1";
+var podstawa={}, zmiany={}, baza={}, nazwyZaw={}; /* podstawa: ostatnio wczytany plik (nazwa->kod); zmiany: klucz->{n,k} (k=null: usuń), jeszcze nieopublikowane */
+function kodOk(k){return /^([a-z]{2}|gb-(eng|sct|wls|nir))$/.test(k)}
+function czystaNazwa(n){return String(n||"").replace(/^\s*\(\d+\)\s*/,"").replace(/\s+/g," ").trim()}
+function zapiszBaze(){ try{localStorage.setItem(LSZ,JSON.stringify(podstawa));localStorage.setItem(LSZZ,JSON.stringify(zmiany))}catch(e){} }
+function przelBaze(){
+  baza={}; nazwyZaw={};
+  Object.keys(podstawa).forEach(function(n){ var k=klucz(n); if(k&&kodOk(podstawa[n])){baza[k]=podstawa[n];nazwyZaw[k]=n} });
+  Object.keys(zmiany).forEach(function(k){ var z=zmiany[k]; if(z.k===null){delete baza[k];delete nazwyZaw[k]} else {baza[k]=z.k;nazwyZaw[k]=z.n} });
+}
+function wczytajBaze(){
+  podstawa={}; zmiany={};
+  try{podstawa=JSON.parse(localStorage.getItem(LSZ)||"{}")||{}}catch(e){podstawa={}}
+  try{zmiany=JSON.parse(localStorage.getItem(LSZZ)||"{}")||{}}catch(e){zmiany={}}
+  try{ var st=localStorage.getItem(LSZ1); /* migracja ze starego zapisu: to, czego panel się nauczył, trafia do niepublikowanych zmian */
+    if(st&&!localStorage.getItem(LSZZ)){ var o=JSON.parse(st)||{}; Object.keys(o).forEach(function(k){ if(typeof o[k]==="string"&&kodOk(o[k])) zmiany[k]={n:k.replace(/(^|[\s-])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}),k:o[k]} }) }
+    localStorage.removeItem(LSZ1) }catch(e){}
+  przelBaze(); zapiszBaze();
+}
+/* ustaw wpis: kod = "pl" albo null (usuń) */
+function ustawZaw(nazwa,kod){
+  var n=czystaNazwa(nazwa), k=klucz(n); if(!k) return;
+  zmiany[k]={n:nazwyZaw[k]||n,k:kod}; przelBaze();
+  var pk=null; Object.keys(podstawa).forEach(function(x){ if(klucz(x)===k) pk=x });
+  if((kod===null&&!pk)||(pk&&kod!==null&&podstawa[pk]===kod&&zmiany[k].n===pk)){ delete zmiany[k]; przelBaze() } /* zmiana nic nie zmienia względem pliku */
+  zapiszBaze();
+}
+function ucz(nazwa,kod,nadpisz){
+  var k=klucz(nazwa); kod=String(kod||"").toLowerCase().trim();
+  if(!k||!kodOk(kod)||baza[k]===kod) return;
+  if(!nadpisz&&(baza[k]||(zmiany[k]&&zmiany[k].k===null))) return;
+  ustawZaw(nazwa,kod);
+}
+function znajdzKraj(nazwa){ var k=klucz(nazwa); if(baza[k]) return baza[k]; if(zmiany[k]&&zmiany[k].k===null) return ""; return zaw[nazwa]||zaw[String(nazwa).replace(/^\(\d+\)\s*/,"")]||"" }
 function flagaUrl(k){
   k=String(k||"").toLowerCase().trim(); if(!k) return "";
   if(FL_INNE[k]) return FL_INNE[k];
@@ -535,23 +591,26 @@ function parseMecz(x,def){
     if(i>0){r=l.slice(i+3).trim();l=l.slice(0,i)}
     i=l.lastIndexOf(" = "); if(i>0){w=l.slice(i+3).trim();l=l.slice(0,i)}
     var p=l.split(" - ");
-    return {runda:r||def||"",a:parseP(p[0]),b:parseP(p[1]),wynik:w,sr:["",""],link:""};
+    return {runda:r||def||"",a:parseP(p[0]),b:parseP(p[1]),wynik:w,sr:["",""],link:"",godz:""};
   }
   var sr=x.sr&&x.sr.length===2?[String(x.sr[0]),String(x.sr[1])]:["",""];
-  return {runda:x.runda||def||"",a:parseP(x.a),b:parseP(x.b),wynik:x.wynik||"",sr:sr,link:String(x.link||"").trim()};
+  return {runda:x.runda||def||"",a:parseP(x.a),b:parseP(x.b),wynik:x.wynik||"",sr:sr,link:String(x.link||"").trim(),godz:String(x.godz||"").trim()};
 }
 var NAZWY_R=["1. runda","2. runda","3. runda","4. runda","Ćwierćfinał","Półfinał","Finał"], LICZBA_R=[64,32,16,8,4,2,1];
 function pustyMeczDr(){return {kiedy:"",a:{n:"",k:""},b:{n:"",k:""},wynik:"",sr:["",""],link:""}}
 function normDrab(arr){
-  var out=NAZWY_R.map(function(nz){return {nazwa:nz,mecze:[]}});
-  (arr||[]).forEach(function(R,r){ if(r>=7||!R) return;
-    (R.mecze||[]).forEach(function(x){var m=parseMecz(x,""); delete m.runda; m.kiedy=x.kiedy||""; out[r].mecze.push(m)})});
-  out.forEach(function(R,r){while(R.mecze.length<LICZBA_R[r]) R.mecze.push(pustyMeczDr())});
+  var dom=!Array.isArray(arr); /* brak sekcji "drabinka" w danych -> pusty szkielet 7 rund; gdy jest, bierzemy ją taką, jaka jest */
+  var out=dom?NAZWY_R.map(function(nz){return {nazwa:nz,mecze:[]}}):[];
+  if(!dom) arr.forEach(function(R,r){ if(!R) return;
+    var o={nazwa:String(R.nazwa||("Runda "+(r+1))),mecze:[]};
+    (R.mecze||[]).forEach(function(x){var m=parseMecz(x,""); delete m.runda; m.kiedy=x.kiedy||""; o.mecze.push(m)});
+    out.push(o)});
+  if(dom) out.forEach(function(R,r){while(R.mecze.length<LICZBA_R[r]) R.mecze.push(pustyMeczDr())});
   return out;
 }
 function normalizuj(j){
   var arr=Array.isArray(j)?j:(j&&j.dni)||[];
-  return {drab:normDrab((j&&!Array.isArray(j)&&(j.drabinka||j.drab))||[]),dni:arr.map(function(d){return {data:d.data||"",turniej:d.turniej||"",tv:d.tv||"",
+  return {turniej:(j&&!Array.isArray(j)&&j.turniej)||((arr[0]&&arr[0].turniej)||""),drab:normDrab(j&&!Array.isArray(j)?(j.drabinka||j.drab):undefined),dni:arr.map(function(d){return {data:d.data||"",turniej:d.turniej||"",tv:d.tv||"",
     sesje:(d.sesje||[]).map(function(s){return {od:s.od||"",tv:s.tv||"",
       mecze:(s.mecze||[]).map(function(m){return parseMecz(m,s.runda)})}})}})};
 }
@@ -565,6 +624,7 @@ function plain(){
       if(m.wynik) x.wynik=m.wynik;
       if(m.sr[0]!==""&&m.sr[1]!=="") x.sr=[m.sr[0],m.sr[1]];
       if(m.link) x.link=m.link;
+      if(m.godz) x.godz=m.godz;
       return x});
     return o})}});
 }
@@ -608,7 +668,8 @@ function sprawdz(){
     d.sesje.forEach(function(s,j){
       if(!/^\d{1,2}:\d{2}$/.test(s.od)) bl.push(d.data+", sesja "+(j+1)+": brak godziny („od”).");
       s.mecze.forEach(function(m,k){
-        if(!m.a.n||!m.b.n) bl.push(d.data+", sesja "+(j+1)+", mecz "+(k+1)+": brak nazwiska.");
+        /* puste nazwisko jest dozwolone – w widżecie wyświetli się jako TBA */
+        if(m.godz&&!/^\d{1,2}:\d{2}$/.test(m.godz)) bl.push(d.data+", sesja "+(j+1)+", mecz "+(k+1)+": godzina meczu w formacie 20:45.");
         if((m.sr[0]===""||m.sr[1]==="")&&(m.sr[0]!==""||m.sr[1]!=="")) bl.push(d.data+", sesja "+(j+1)+", mecz "+(k+1)+": wpisz obie średnie albo żadnej.");
         if(m.link&&!/^https?:\/\/\S+$/i.test(m.link)) bl.push(d.data+", sesja "+(j+1)+", mecz "+(k+1)+": link musi zaczynać się od http:// lub https://.");
       });
@@ -631,7 +692,7 @@ function bazaWiedzy(){
   "pl nl de be us ca au at cz se no ph jp hk cn in tr dk fi ie it es fr hu lt lv ch ru za nz sg kr gb-eng gb-sct gb-wls gb-nir".split(" ").forEach(function(k){kody[k]=1});
   $("#dl-zaw").innerHTML=Object.keys(zaw).map(function(n){return '<option value="'+esc(n)+'">'}).join("");
   $("#dl-flagi").innerHTML=Object.keys(kody).sort().map(function(n){return '<option value="'+esc(n)+'">'}).join("");
-  ["1. runda","2. runda","3. runda","Ćwierćfinał","Półfinał","Finał"].forEach(function(r){rundy[r]=1});
+  if(M.drab.length) M.drab.forEach(function(R){rundy[R.nazwa]=1}); else ["1. runda","2. runda","3. runda","Ćwierćfinał","Półfinał","Finał"].forEach(function(r){rundy[r]=1});
   $("#dl-rundy").innerHTML=Object.keys(rundy).map(function(n){return '<option value="'+esc(n)+'">'}).join("");
 }
 function liczMeczy(d){return d.sesje.reduce(function(a,s){return a+s.mecze.length},0)}
@@ -640,43 +701,33 @@ function opcjeDni(){
     return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(d.data||"(brak daty)")+' · '+liczMeczy(d)+' mecz.</option>'}).join("");
 }
 function pole(lvl,f,val,att){return 'data-lvl="'+lvl+'" data-f="'+f+'" value="'+esc(val)+'" '+(att||'')}
-function wierszMeczu(s,j,m,k,n){
-  var base='data-s="'+j+'" data-m="'+k+'" ';
-  function fl(z,id){var u=flagaUrl(z.k);return '<span class="fl" data-fl="'+id+'">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
-  return '<div class="m" data-mm="'+j+'.'+k+'"><span class="nr">'+(k+1)+'.</span>'
-   +'<input class="lk" '+base+pole("m","link",m.link,'placeholder="link" title="Link: przed wynikiem ikona „i” (INFO), po wpisaniu wyniku ikona statystyk"')+'>'
-   +'<input class="r" list="dl-rundy" '+base+pole("m","runda",m.runda,'placeholder="runda"')+'>'
-   +'<input class="n" list="dl-zaw" '+base+pole("m","a.n",m.a.n,'placeholder="Zawodnik 1"')+'>'
-   +'<input class="k" list="dl-flagi" '+base+pole("m","a.k",m.a.k,'placeholder="flaga"')+'>'+fl(m.a,'a')
-   +'<span class="vs">–</span>'
-   +'<input class="n" list="dl-zaw" '+base+pole("m","b.n",m.b.n,'placeholder="Zawodnik 2"')+'>'
-   +'<input class="k" list="dl-flagi" '+base+pole("m","b.k",m.b.k,'placeholder="flaga"')+'>'+fl(m.b,'b')
-   +'<input class="w" '+base+pole("m","wynik",m.wynik,'placeholder="3-0" title="Wynik"')+'>'
-   +'<input class="sr" '+base+pole("m","sr0",m.sr[0],'placeholder="śr. 1" title="Średnia zawodnika 1"')+'>'
-   +'<input class="sr" '+base+pole("m","sr1",m.sr[1],'placeholder="śr. 2" title="Średnia zawodnika 2"')+'>'
-   +'<span class="akc"><button class="mala" data-act="m-gora" '+base+'title="Wyżej">↑</button><button class="mala" data-act="m-dol" '+base+'title="Niżej">↓</button><button class="mala niebezp" data-act="m-usun" '+base+'title="Usuń mecz">✕</button></span></div>';
+function wierszMeczu(s,j,m,k,d){
+  function fl(z){var u=flagaUrl(z.k);return '<span class="fl">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
+  function nz(z){return esc(z.n||"TBA")}
+  var sr=(m.sr[0]!==""&&m.sr[1]!=="")?'<span class="mk-sr">('+esc(m.sr[0])+' / '+esc(m.sr[1])+')</span>':'';
+  var wyb=d.sesje.length>1?'<select class="przen" data-s="'+j+'" data-m="'+k+'" title="Przenieś mecz do innej sesji">'+d.sesje.map(function(x,i){return '<option value="'+i+'"'+(i===j?' selected':'')+'>Sesja '+(i+1)+(x.od?' (od '+esc(x.od)+')':'')+'</option>'}).join("")+'</select>':'';
+  return '<div class="mk"><span class="nr">'+(k+1)+'.</span><span class="mk-g">'+esc(m.godz||"TBA")+'</span><span class="mk-r">'+esc(m.runda)+'</span>'
+   +'<span class="mk-p">'+nz(m.a)+' '+fl(m.a)+'</span><span class="vs">–</span><span class="mk-p">'+fl(m.b)+' '+nz(m.b)+'</span>'
+   +'<span class="mk-w">'+esc(m.wynik||"")+'</span>'+sr+(m.link?'<span class="mk-l" title="'+esc(m.link)+'">link ✓</span>':'')+'<span class="sp"></span>'+wyb+'</div>';
 }
 function rysuj(fokus){
-  bazaWiedzy(); opcjeDni();
+  bazaWiedzy(); opcjeDni(); $("#turniej").value=M.turniej||"";
   var d=M.dni[sel], e=$("#edytor");
-  if(!d){e.innerHTML='<div class="pusto">Brak dni. Kliknij „+ Dzień”.</div>';return podglad()}
+  if(!d){e.innerHTML='<div class="pusto">Harmonogram jest pusty. Wpisz mecze z terminami w zakładce „Drabinka” i kliknij „Aktualizuj dane do harmonogramu z drabinki”.</div>';return podglad()}
   var h='<div class="dzien-pola">'
-    +'<label>Data<input type="date" '+pole("d","data",d.data)+'></label>'
-    +'<label>Turniej<input '+pole("d","turniej",d.turniej,'placeholder="MŚ PDC"')+'></label>'
+    +'<label>Data<input type="date" readonly title="Data wynika z terminów w drabince" '+pole("d","data",d.data)+'></label>'
     +'<label>Kanał TV (cały dzień)<input '+pole("d","tv",d.tv,'placeholder="CANAL+ Sport 5"')+'></label></div>';
   d.sesje.forEach(function(s,j){
     h+='<div class="sesja"><div class="sesja-gl"><div class="sesja-pola" style="display:flex;gap:10px;flex-wrap:wrap">'
-      +'<label>Sesja od<input type="time" data-s="'+j+'" '+pole("s","od",s.od)+'></label>'
+      +'<label>Sesja '+(j+1)+' – od<input type="time" data-s="'+j+'" '+pole("s","od",s.od)+'></label>'
       +'<label>Własny kanał TV (opcjonalnie)<input data-s="'+j+'" '+pole("s","tv",s.tv,'placeholder="jak w całym dniu"')+'></label></div><span class="sp"></span>'
-      +'<button class="mala" data-act="s-gora" data-s="'+j+'">↑</button><button class="mala" data-act="s-dol" data-s="'+j+'">↓</button>'
-      +'<button class="mala niebezp" data-act="s-usun" data-s="'+j+'">Usuń sesję</button></div><div class="mecze">';
-    s.mecze.forEach(function(m,k){h+=wierszMeczu(s,j,m,k)});
+      +'<button class="mala niebezp" data-act="s-usun" data-s="'+j+'" title="Mecze tej sesji przejdą do sąsiedniej">Usuń sesję</button></div><div class="mecze">';
+    s.mecze.forEach(function(m,k){h+=wierszMeczu(s,j,m,k,d)});
     if(!s.mecze.length) h+='<div class="pusto">Brak meczów w tej sesji.</div>';
-    h+='<button data-act="m-dodaj" data-s="'+j+'">+ Mecz</button></div></div>';
+    h+='</div></div>';
   });
-  h+='<p><button data-act="s-dodaj" class="glowny">+ Sesja</button></p>';
+  h+='<p><button data-act="s-dodaj" class="glowny">+ Sesja</button> <span class="opis">Mecze przenosisz między sesjami listą przy każdym meczu (pojawia się, gdy dzień ma co najmniej 2 sesje).</span></p>';
   e.innerHTML=h;
-  if(fokus){var el=e.querySelector('[data-mm="'+fokus+'"] input.n'); if(el)el.focus()}
   podglad();
 }
 
@@ -719,42 +770,39 @@ $("#edytor").addEventListener("input",function(e){
   }
 });
 $("#edytor").addEventListener("change",function(e){
-  var el=e.target, f=el.dataset&&el.dataset.f;
-  if(f==="a.n"||f==="b.n"){ /* podpowiedz flagę ze znanych zawodników */
-    var k=zaw[el.value]||zaw[el.value.replace(/^\(\d+\)\s*/,"")];
-    var kEl=el.closest(".m").querySelector('[data-f="'+f[0]+'.k"]');
-    if(k&&kEl&&!kEl.value){kEl.value=k;kEl.dispatchEvent(new Event("input",{bubbles:true}))}
+  var el=e.target, d=M.dni[sel]; if(!d) return;
+  if(el.classList&&el.classList.contains("przen")){
+    var z=d.sesje[+el.dataset.s], m=z.mecze.splice(+el.dataset.m,1)[0], cel=d.sesje[+el.value]; cel.mecze.push(m); sortSes(cel); zapisz(); rysuj(); return;
   }
+});
+$("#edytor").addEventListener("focusout",function(e){
+  var el=e.target, d=M.dni[sel]; if(!d||!(el.dataset&&el.dataset.lvl==="s"&&el.dataset.f==="od")) return;
+  var przed=d.sesje.slice(); sortSesje(d);
+  if(d.sesje.some(function(x,i){return x!==przed[i]})){ zapisz(); rysuj() }
 });
 function przesun(arr,i,o){var j=i+o; if(j<0||j>=arr.length)return false; var t=arr[i];arr[i]=arr[j];arr[j]=t;return true}
 $("#edytor").addEventListener("click",function(e){
   var b=e.target.closest("button[data-act]"); if(!b) return;
-  var d=M.dni[sel], a=b.dataset.act, j=+b.dataset.s, k=+b.dataset.m, s=d.sesje[j], fok=null;
-  if(a==="m-dodaj"){
-    var ost=s.mecze[s.mecze.length-1];
-    s.mecze.push({runda:ost?ost.runda:"1. runda",a:{n:"",k:""},b:{n:"",k:""},wynik:"",sr:["",""],link:""}); fok=j+"."+(s.mecze.length-1);
-  } else if(a==="m-usun"){ s.mecze.splice(k,1) }
-  else if(a==="m-gora"){ przesun(s.mecze,k,-1) } else if(a==="m-dol"){ przesun(s.mecze,k,1) }
-  else if(a==="s-dodaj"){ d.sesje.push({od:"20:15",tv:"",mecze:[]}) }
-  else if(a==="s-usun"){ if(!confirm("Usunąć całą sesję razem z meczami?")) return; d.sesje.splice(j,1) }
-  else if(a==="s-gora"){ przesun(d.sesje,j,-1) } else if(a==="s-dol"){ przesun(d.sesje,j,1) }
-  zapisz(); rysuj(fok);
+  var d=M.dni[sel], a=b.dataset.act, j=+b.dataset.s, s=d.sesje[j];
+  if(a==="s-dodaj"){ d.sesje.push({od:"20:15",tv:"",mecze:[]}); sortSesje(d) }
+  else if(a==="s-usun"){
+    if(d.sesje.length<2) return status("Dzień musi mieć co najmniej jedną sesję.","err");
+    if(s.mecze.length&&!confirm("Usunąć sesję? Jej "+s.mecze.length+" mecz(e) przejdą do sąsiedniej sesji.")) return;
+    var cel=d.sesje[j>0?j-1:1]; cel.mecze=cel.mecze.concat(s.mecze); sortSes(cel); d.sesje.splice(j,1);
+  }
+  zapisz(); rysuj();
 });
+function sortSesje(d){ d.sesje.sort(function(a,b){var x=pad5(a.od)||"99:99",y=pad5(b.od)||"99:99";return x<y?-1:x>y?1:0}) }
+$("#turniej").addEventListener("input",function(){M.turniej=this.value;M.dni.forEach(function(d){d.turniej=M.turniej});zapisz();podglad()});
 $("#dzien").addEventListener("change",function(){sel=+this.value;rysuj()});
-function dodajDniISO(iso,n){return new Date(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10)+n)).toISOString().slice(0,10)}
-$("#b-dzien-dodaj").onclick=function(){
-  var o=M.dni[M.dni.length-1];
-  M.dni.push({data:o&&/^\d{4}-/.test(o.data)?dodajDniISO(o.data,1):"",turniej:o?o.turniej:"",tv:o?o.tv:"",sesje:[{od:"20:15",tv:"",mecze:[]}]});
-  sel=M.dni.length-1; zapisz(); rysuj();
-};
 $("#b-dzien-usun").onclick=function(){
   var d=M.dni[sel]; if(!d) return;
-  if(!confirm("Usunąć dzień "+d.data+" razem ze wszystkimi meczami?")) return;
+  if(!confirm("Usunąć dzień "+d.data+" z harmonogramu? (mecze wrócą po kolejnym kliknięciu „Aktualizuj”, o ile mają termin w drabince)")) return;
   M.dni.splice(sel,1); sel=Math.max(0,Math.min(sel,M.dni.length-1)); zapisz(); rysuj();
 };
 
 /* ---------- ustawienia ---------- */
-var U={repo:"dnl32ddll/m",galaz:"main",sciezka:"meczow.json",widzet:"index.html",token:"",zapam:false};
+var U={repo:"dnl32ddll/bambam",galaz:"main",sciezka:"meczow.json",widzet:"index.html",token:"",zapam:false};
 function wczytajU(){try{Object.assign(U,JSON.parse(localStorage.getItem(LSU)||"{}"))}catch(e){}
   $("#u-repo").value=U.repo;$("#u-galaz").value=U.galaz;$("#u-sciezka").value=U.sciezka;$("#u-widzet").value=U.widzet;$("#u-token").value=U.token;$("#u-zapam").checked=U.zapam}
 function czytajU(){
@@ -772,10 +820,74 @@ function wczytaj(j,skad){
   var n=normalizuj(j); if(!n.dni.length&&!confirm("W pliku nie ma żadnych dni. Wczytać mimo to?")) return;
   M=n; sel=0; zapisz(); rysuj(); rysujDrab(); status("Wczytano dane: "+skad+" ("+M.dni.length+" dni).","ok");
 }
+$("#b-reset").onclick=function(){
+  var dni=M.dni.length, mecze=M.dni.reduce(function(a,d){return a+liczMeczy(d)},0), dr=M.drab.length;
+  var t=prompt("UWAGA: to usunie z panelu WSZYSTKIE dane turnieju ("+dni+" dni, "+mecze+" meczów w harmonogramie, "+dr+" rund drabinki).\nPlik na GitHubie zmieni się dopiero po „Opublikuj na GitHubie”.\n\nAby potwierdzić, wpisz: RESET");
+  if(t===null) return; if(t.trim().toUpperCase()!=="RESET") return status("Reset anulowany – nie wpisano RESET.","info");
+  M={dni:[],drab:[]}; sel=0; drR=0; zapisz(); rysuj(); rysujDrab(); $("#wp-kod").style.display="none"; $("#raport").className=""; $("#raport").innerHTML="";
+  status("Turniej wyzerowany w panelu. Dodaj dni i rundy od zera; GitHub zmieni się po kliknięciu „Opublikuj na GitHubie”.","ok");
+};
+function nazwaZaw(k){return nazwyZaw[k]||k}
+function rysujBaze(){
+  var f=klucz($("#baza-szukaj").value), ks=Object.keys(baza).sort().filter(function(k){return !f||k.indexOf(f)>=0});
+  $("#baza-lista").innerHTML=ks.length?ks.map(function(k){
+    var u=flagaUrl(baza[k]);
+    return '<div class="m" style="padding:4px 8px;flex-wrap:nowrap"><span style="flex:1">'+esc(nazwaZaw(k))+'</span><span class="fl">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'
+      +'<input data-k="'+esc(k)+'" class="bz-k" value="'+esc(baza[k])+'" style="width:90px"><button class="mala niebezp" data-bz="'+esc(k)+'" title="Usuń z bazy">✕</button></div>'}).join(""):'<div class="pusto">'+(Object.keys(podstawa).length||Object.keys(zmiany).length?'Nic nie znaleziono.':'Baza jest pusta. Wgraj plik zawodnicy.json do repozytorium i kliknij „Wczytaj z GitHuba” albo dodaj zawodników ręcznie.')+'</div>';
+  $("#baza-licznik").textContent="("+Object.keys(baza).length+" wpisów)";
+  var n=Object.keys(zmiany).length;
+  $("#baza-info").textContent=n?"Niepublikowane zmiany: "+n+". Zapisze je „Opublikuj na GitHubie” (plik zawodnicy.json).":"Wszystko opublikowane. Zmiany zapisują się w zawodnicy.json przy „Opublikuj na GitHubie”.";
+}
+$("#b-baza").onclick=function(){ $("#baza-okno").style.display="flex"; rysujBaze() };
+$("#baza-zamknij").onclick=function(){ $("#baza-okno").style.display="none" };
+$("#baza-szukaj").addEventListener("input",rysujBaze);
+$("#baza-dodaj").onclick=function(){
+  var n=$("#baza-nowy-n").value, k=klucz(n), c=$("#baza-nowy-k").value.toLowerCase().trim();
+  if(!k) return status("Wpisz imię i nazwisko.","err"); if(!kodOk(c)) return status("Nieprawidłowy kod flagi (np. pl, de, gb-eng).","err");
+  ustawZaw(n,c); $("#baza-nowy-n").value=""; $("#baza-nowy-k").value=""; $("#baza-szukaj").value=""; rysujBaze(); status("Dodano do bazy: "+czystaNazwa(n)+" → "+c+".","ok");
+};
+$("#baza-z-danych").onclick=function(){
+  var n=0; Object.keys(zaw).forEach(function(nm){ var k=klucz(nm); if(zaw[nm]&&!baza[k]&&kodOk(String(zaw[nm]).toLowerCase())){ ustawZaw(nm,String(zaw[nm]).toLowerCase()); n++ } });
+  rysujBaze(); status(n?"Dodano do bazy "+n+" zawodników z bieżących danych turnieju.":"Wszyscy zawodnicy z bieżących danych są już w bazie.","ok");
+};
+$("#baza-lista").addEventListener("change",function(e){
+  var el=e.target; if(!el.classList.contains("bz-k")) return; var k=el.dataset.k, c=el.value.toLowerCase().trim();
+  if(!kodOk(c)){ status("Nieprawidłowy kod flagi – przywrócono poprzedni.","err"); el.value=baza[k]; return }
+  ustawZaw(nazwaZaw(k),c); rysujBaze();
+});
+$("#baza-lista").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-bz]"); if(!b) return; ustawZaw(nazwaZaw(b.dataset.bz),null); rysujBaze();
+});
 function b64dec(t){return decodeURIComponent(escape(atob(t.replace(/\n/g,""))))}
 function b64enc(t){return btoa(unescape(encodeURIComponent(t)))}
 function naglGH(){var h={"Accept":"application/vnd.github+json"}; if(U.token)h["Authorization"]="Bearer "+U.token; return h}
-function urlGH(){return "https://api.github.com/repos/"+U.repo+"/contents/"+U.sciezka.split("/").map(encodeURIComponent).join("/")}
+function urlGH(sc){return "https://api.github.com/repos/"+U.repo+"/contents/"+(sc||U.sciezka).split("/").map(encodeURIComponent).join("/")}
+/* baza zawodników: osobny plik zawodnicy.json obok pliku z danymi */
+function sciezkaZaw(){var a=U.sciezka.split("/"); a[a.length-1]="zawodnicy.json"; return a.join("/")}
+function mapaZPliku(obj){ var out={}; if(obj&&typeof obj==="object") Object.keys(obj).forEach(function(n){ var v=String(obj[n]==null?"":obj[n]).toLowerCase().trim(), c=czystaNazwa(n); if(c&&kodOk(v)) out[c]=v }); return out }
+/* wczytuje zawodnicy.json (API GitHuba, awaryjnie plik z tego samego folderu); zwraca liczbę wpisów albo -1 */
+function wczytajZawZGH(){
+  function zAPI(){ return fetch(urlGH(sciezkaZaw())+"?ref="+encodeURIComponent(U.galaz),{headers:naglGH(),cache:"no-store"}).then(function(r){if(!r.ok) throw 0; return r.json()}).then(function(o){return JSON.parse(b64dec(o.content))}) }
+  function zRel(){ return fetch(sciezkaZaw().split("/").pop()+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok) throw 0; return r.json()}) }
+  return zAPI().catch(zRel).then(function(obj){ podstawa=mapaZPliku(obj); przelBaze(); zapiszBaze(); return Object.keys(podstawa).length }).catch(function(){return -1});
+}
+function publikujZawDoGH(){
+  if(!Object.keys(zmiany).length) return Promise.resolve(0);
+  var sc=sciezkaZaw();
+  return fetch(urlGH(sc)+"?ref="+encodeURIComponent(U.galaz),{headers:naglGH(),cache:"no-store"})
+   .then(function(r){ if(r.status===404) return {}; if(!r.ok) throw new Error(bladGH(r)); return r.json() })
+   .then(function(o){
+     var start=podstawa; if(o.content){ try{start=mapaZPliku(JSON.parse(b64dec(o.content)))}catch(e){start={}} }
+     var kk={}; Object.keys(start).forEach(function(n){kk[klucz(n)]={n:n,k:start[n]}});
+     Object.keys(zmiany).forEach(function(k){ if(zmiany[k].k===null) delete kk[k]; else kk[k]={n:(kk[k]&&kk[k].n)||zmiany[k].n,k:zmiany[k].k} });
+     var lista=Object.keys(kk).map(function(k){return kk[k]}).sort(function(a,b){var x=klucz(a.n),y=klucz(b.n);return x<y?-1:x>y?1:0}), wyj={};
+     lista.forEach(function(x){wyj[x.n]=x.k});
+     var tekst="{\n"+lista.map(function(x){return "  "+JSON.stringify(x.n)+": "+JSON.stringify(x.k)}).join(",\n")+"\n}\n";
+     var body={message:"Aktualizacja bazy zawodników (panel)",content:b64enc(tekst),branch:U.galaz}; if(o.sha) body.sha=o.sha;
+     return fetch(urlGH(sc),{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},naglGH()),body:JSON.stringify(body)})
+      .then(function(r){ if(!r.ok) throw new Error(bladGH(r)); var n=Object.keys(zmiany).length; podstawa=wyj; zmiany={}; przelBaze(); zapiszBaze(); return n });
+   });
+}
 function bladGH(r){
   if(r.status===401||r.status===403) return "GitHub odrzucił dostęp (kod "+r.status+"). Sprawdź token i jego uprawnienia (Contents: Read and write).";
   if(r.status===404) return "Nie znaleziono repozytorium lub pliku (404). Sprawdź nazwę repozytorium, gałąź i ścieżkę.";
@@ -787,7 +899,8 @@ $("#b-z-github").onclick=function(){
   status("Wczytuję z GitHuba…","info");
   fetch(urlGH()+"?ref="+encodeURIComponent(U.galaz),{headers:naglGH(),cache:"no-store"})
    .then(function(r){if(!r.ok) throw new Error(bladGH(r)); return r.json()})
-   .then(function(o){wczytaj(JSON.parse(b64dec(o.content)),"GitHub")})
+   .then(function(o){wczytaj(JSON.parse(b64dec(o.content)),"GitHub"); return wczytajZawZGH()})
+   .then(function(n){ status(n>=0?"Wczytano dane z GitHuba i bazę zawodników ("+n+" wpisów).":"Wczytano dane z GitHuba. Nie znaleziono pliku zawodnicy.json – wgraj go do repozytorium.", n>=0?"ok":"info"); if($("#baza-okno").style.display==="flex") rysujBaze() })
    .catch(function(e){status(e.message||"Nie udało się wczytać z GitHuba.","err")});
 };
 
@@ -795,7 +908,8 @@ $("#b-z-github").onclick=function(){
 /*LOGIKA_START*/
 function klucz(n){return String(n||"").replace(/^\s*\(\d+\)\s*/,"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[’`´]/g,"'").replace(/\s+/g," ").trim()}
 function pusty(n){var k=klucz(n);return !k||k==="tba"}
-function numerRundy(s){var t=klucz(s),m=/^(\d)\.?\s*runda/.exec(t);if(m)return +m[1]-1;if(/cwierc/.test(t))return 4;if(/^pol/.test(t))return 5;if(/final/.test(t))return 6;return -1}
+function kanon(s){var t=klucz(s),m=/^(\d+)\.?\s*runda/.exec(t);if(m)return "r"+m[1];if(/^cwierc/.test(t))return "qf";if(/^pol/.test(t))return "sf";if(/^final/.test(t))return "f";return t}
+function numerRundy(s,D){var k=kanon(s);if(!k)return -1;for(var i=0;i<D.length;i++) if(kanon(D[i].nazwa)===k) return i;return -1}
 function liczbyWyniku(w){var x=/^\s*(\d+)\s*[:\-–—]\s*(\d+)\s*$/.exec(w||"");return x?[+x[1],+x[2]]:null}
 function liczba(x){return parseFloat(String(x).replace(",","."))}
 function szukaj(lista,an,bn){var ka=klucz(an),kb=klucz(bn);for(var i=0;i<lista.length;i++){var x=klucz(lista[i].a.n),y=klucz(lista[i].b.n);if((x===ka&&y===kb)||(x===kb&&y===ka))return i}return -1}
@@ -803,10 +917,10 @@ function kopiaZ(z){return {n:z.n,k:z.k}}
 function dataPL(iso){return iso.slice(8,10)+"."+iso.slice(5,7)}
 function opisM(p){var m=p.m;return m.a.n+" – "+m.b.n+" ("+(m.runda||"?")+", "+dataPL(p.d.data)+")"}
 function aktualizujDrabinke(M,opcje){
-  var R={wyniki:0,linki:0,awanse:0,pary:0,bledy:[],ostrz:[]}, D=M.drab, plan=[], r, j;
+  var R={wyniki:0,linki:0,terminy:0,awanse:0,pary:0,bledy:[],ostrz:[]}, D=M.drab, plan=[], r, j;
   M.dni.slice().sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:0}).forEach(function(d){
     d.sesje.slice().sort(function(a,b){return a.od<b.od?-1:a.od>b.od?1:0}).forEach(function(s){
-      s.mecze.forEach(function(m){plan.push({d:d,s:s,m:m,r:numerRundy(m.runda)})})})});
+      s.mecze.forEach(function(m){plan.push({d:d,s:s,m:m,r:numerRundy(m.runda,D)})})})});
   /* 1) wyniki z harmonogramu -> drabinka */
   plan.forEach(function(p){
     var m=p.m, op=opisM(p);
@@ -814,34 +928,35 @@ function aktualizujDrabinke(M,opcje){
     if(p.r<0){ R.bledy.push(op+": nieznana runda."); return }
     var j=szukaj(D[p.r].mecze,m.a.n,m.b.n);
     if(j<0){ if(m.wynik) R.bledy.push(op+": nie ma takiego meczu w drabince (sprawdź nazwiska i rundę)."); else R.ostrz.push(op+": jest w harmonogramie, ale nie ma go w drabince."); return }
-    var bmL=D[p.r].mecze[j];
-    if(m.link&&bmL.link!==m.link){ bmL.link=m.link; R.linki++ }
-    if(!m.wynik) return;
+    var bm=D[p.r].mecze[j], odw=klucz(bm.a.n)!==klucz(m.a.n);
+    /* pola drabinki (link, termin, wynik, średnie) są lustrem harmonogramu – użytkownik nie wpisuje ich w drabince */
+    var nl=m.link||""; if((bm.link||"")!==nl){ bm.link=nl; R.linki++ }
+    if(m.godz){ var nk=dataPL(p.d.data)+", "+m.godz; if(bm.kiedy!==nk){ bm.kiedy=nk; R.terminy++ } }
+    else if(!bm.kiedy){ bm.kiedy=dataPL(p.d.data)+", "+p.s.od; R.terminy++ }
+    if(!m.wynik){ if(bm.wynik||bm.sr[0]!==""||bm.sr[1]!==""){ bm.wynik=""; bm.sr=["",""]; R.wyniki++ } return }
     var l=liczbyWyniku(m.wynik);
     if(!l||l[0]===l[1]){ R.bledy.push(op+": z wyniku „"+m.wynik+"” nie da się ustalić zwycięzcy (wpisz np. 3-1)."); return }
-    var bm=D[p.r].mecze[j], odw=klucz(bm.a.n)!==klucz(m.a.n);
     var w=(odw?l[1]:l[0])+"-"+(odw?l[0]:l[1]);
-    var maSr=m.sr[0]!==""&&m.sr[1]!=="", sr=maSr?(odw?[m.sr[1],m.sr[0]]:[m.sr[0],m.sr[1]]):bm.sr;
+    var maSr=m.sr[0]!==""&&m.sr[1]!=="", sr=maSr?(odw?[m.sr[1],m.sr[0]]:[m.sr[0],m.sr[1]]):["",""];
     var bl=liczbyWyniku(bm.wynik), stary=bl?bl[0]+"-"+bl[1]:"";
-    var zm=stary!==w||(maSr&&(!(liczba(bm.sr[0])===liczba(sr[0]))||!(liczba(bm.sr[1])===liczba(sr[1]))));
+    var zm=stary!==w||(maSr?(!(liczba(bm.sr[0])===liczba(sr[0]))||!(liczba(bm.sr[1])===liczba(sr[1]))):(bm.sr[0]!==""||bm.sr[1]!==""));
     if(zm){
       if(stary&&stary!==w) R.ostrz.push(op+": nadpisano wcześniejszy wynik w drabince ("+stary+" → "+w+").");
-      bm.wynik=w; if(maSr) bm.sr=[sr[0],sr[1]]; R.wyniki++;
+      bm.wynik=w; bm.sr=[sr[0],sr[1]]; R.wyniki++;
     }
-    if(!bm.kiedy) bm.kiedy=dataPL(p.d.data)+", "+p.s.od;
   });
-  if(opcje&&opcje.tylkoWyniki) return R;
-  /* 2) zwycięzcy awansują do następnej rundy */
-  for(r=0;r<6;r++) D[r].mecze.forEach(function(bm,j){
+  /* 2) zwycięzcy awansują do następnej rundy – WYŁĄCZONE domyślnie (użytkownik przenosi zawodników ręcznie); działa tylko z opcją {awans:true} */
+  if(opcje&&opcje.awans) for(r=0;r<D.length-1;r++) D[r].mecze.forEach(function(bm,j){
     var l=liczbyWyniku(bm.wynik); if(!l||l[0]===l[1]||pusty(bm.a.n)||pusty(bm.b.n)) return;
     var win=l[0]>l[1]?bm.a:bm.b, nb=D[r+1].mecze[j>>1], side=(j%2===0)?"a":"b";
+    if(!nb){ R.ostrz.push("Brak miejsca w rundzie \""+D[r+1].nazwa+"\" (mecz nr "+((j>>1)+1)+") dla zwycięzcy "+win.n+" – dodaj mecz."); return }
     if(nb[side].n!==win.n||nb[side].k!==win.k){
       if(!pusty(nb[side].n)&&klucz(nb[side].n)!==klucz(win.n)&&nb.wynik) R.ostrz.push("Zmieniono zawodnika w meczu "+D[r+1].nazwa+" nr "+((j>>1)+1)+" ("+nb[side].n+" → "+win.n+"), a ten mecz ma już wynik – sprawdź go.");
       nb[side]=kopiaZ(win); R.awanse++;
     }
   });
   /* 3) nowe pary z drabinki -> wolne miejsca „TBA” w harmonogramie */
-  for(r=0;r<7;r++){
+  for(r=0;r<D.length;r++){
     var sp=plan.filter(function(p){return p.r===r});
     D[r].mecze.forEach(function(bm){
       if(pusty(bm.a.n)||pusty(bm.b.n)) return;
@@ -855,7 +970,9 @@ function aktualizujDrabinke(M,opcje){
 }
 /* kod HTML tabeli w stylu WordPressa (opcja awaryjna) */
 function htmlTabelaWP(D,flagaUrlF,ciemny){
-  var ETYKIETY=["R1","R2","R3","R4","ĆF","PF","F"], BLOK=[4,4,2,1,0,0,0];
+  function etykR(nz){var t=String(nz||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").trim(), m=/^(\d+)\.?\s*runda/.exec(t);
+    return m?"R"+m[1]:/^cwierc/.test(t)?"ĆF":/^pol/.test(t)?"PF":/^final/.test(t)?"F":String(nz||"")}
+  function blok(n){return n>=32?4:n===16?2:n===8?1:0}
   var MARK='<mark style="background-color:rgba(0, 0, 0, 0);color:'+(ciemny?'inherit':'#ea580c')+'" class="has-inline-color">';
   var BR='border:1px solid #1d3f70;', STD=ciemny?' style="background:#0a2243;color:#eef1f6;'+BR+'"':'', STZ=ciemny?' style="background:#0e2c55;color:#eef1f6;'+BR+'"':'';
   function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -870,10 +987,10 @@ function htmlTabelaWP(D,flagaUrlF,ciemny){
     D[r].mecze.forEach(function(m,i){
       if(!m.a.n||!m.b.n) return;
       var maSr=m.sr&&m.sr[0]!==""&&m.sr[1]!=="";
-      var zaz=BLOK[r]&&((i/BLOK[r])|0)%2===1;
+      var bl=blok(D[r].mecze.length), zaz=bl&&((i/bl)|0)%2===1;
       var w=String(m.wynik||"").trim().replace(/\s*[-–—]\s*/,":");
       function ob(t){return zaz&&t!==""?MARK+t+'</mark>':t}
-      var etyk=e((m.kiedy?m.kiedy+" ":"")+"("+ETYKIETY[r]+")"), lk=String(m.link||"").trim(), td='<td'+(zaz?STZ:STD)+'>';
+      var etyk=e((m.kiedy?m.kiedy+" ":"")+"("+etykR(D[r].nazwa)+")"), lk=String(m.link||"").trim(), td='<td'+(zaz?STZ:STD)+'>';
       if(/^https?:\/\/\S+$/i.test(lk)) etyk='<a href="'+e(lk).replace(/"/g,"&quot;")+'"'+(ciemny?' style="color:#7fb0ff"':'')+'>'+etyk+'</a>';
       czesc.push('<tr>'+td+etyk+'</td>'+td+ob(kom(m.a,maSr?m.sr[0]:""))+'</td>'+td+ob(e(w))+'</td>'+td+ob(kom(m.b,maSr?m.sr[1]:""))+'</td></tr>');
     });
@@ -882,37 +999,99 @@ function htmlTabelaWP(D,flagaUrlF,ciemny){
   var TH=ciemny?' style="background:#02122a;color:#eef1f6;border:1px solid #1d3f70;border-bottom:2px solid #2d578f"':'';
   return '<figure class="wp-block-table tabela-mala has-custom-css" style="font-size:16px"><table'+(ciemny?' style="background:#0a2243;color:#eef1f6;border-collapse:collapse"':'')+'><thead><tr><th'+TH+'>Data, etap</th><th'+TH+'></th><th'+TH+'>Wynik</th><th'+TH+'></th></tr></thead><tbody>'+wiersze.join("")+'</tbody></table></figure>';
 }
+/* ---------- drabinka -> harmonogram ---------- */
+function pad5(g){var m=/^(\d{1,2}):(\d{2})$/.exec(String(g||"").trim());return m?(m[1].length<2?"0":"")+m[1]+":"+m[2]:""}
+function parsujKiedy(t){var m=/^\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*,?\s*(.*))?$/.exec(String(t||""));if(!m)return null;var g=/(\d{1,2}:\d{2})/.exec(m[3]||"");return {d:+m[1],m:+m[2],g:g?pad5(g[1]):""}}
+function rokDla(d,m,ref){ /* rok, przy którym data wypada najbliżej daty odniesienia (ISO) */
+  var r0=+ref.slice(0,4),best=r0,bd=1e18,rt=Date.UTC(+ref.slice(0,4),+ref.slice(5,7)-1,+ref.slice(8,10));
+  for(var y=r0-1;y<=r0+1;y++){var df=Math.abs(Date.UTC(y,m-1,d)-rt);if(df<bd){bd=df;best=y}}
+  return best;
+}
+function sortSes(s){ s.mecze=s.mecze.map(function(m,i){return {m:m,i:i}}).sort(function(x,y){var a=x.m.godz||"99:99",b=y.m.godz||"99:99";return a<b?-1:a>b?1:x.i-y.i}).map(function(o){return o.m}) }
+function aktualizujHarmonogram(M,dzisISO){
+  var R={mecze:0,nowe:0,dni:0,bezTerminu:[],usuniete:[],ostrz:[]}, D=M.drab;
+  var ist=M.dni.map(function(d){return d.data}).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)}).sort();
+  var ref=ist.length?ist[ist.length>>1]:(dzisISO||new Date().toISOString().slice(0,10));
+  /* 1) mecze z drabinki z terminem */
+  var poz=[];
+  D.forEach(function(Ru,r){Ru.mecze.forEach(function(bm,j){
+    var nazwany=!pusty(bm.a.n)||!pusty(bm.b.n);
+    var k=parsujKiedy(bm.kiedy);
+    if(!k){ if(nazwany&&!pusty(bm.a.n)&&!pusty(bm.b.n)) R.bezTerminu.push(bm.a.n+" – "+bm.b.n+" ("+Ru.nazwa+(bm.kiedy?", „"+bm.kiedy+"”":"")+")"); return }
+    var iso=rokDla(k.d,k.m,ref)+"-"+("0"+k.m).slice(-2)+"-"+("0"+k.d).slice(-2);
+    var par=(!pusty(bm.a.n)||!pusty(bm.b.n))?[klucz(bm.a.n),klucz(bm.b.n)].sort().join("|"):"#?";
+    poz.push({iso:iso,g:k.g,kl:(kanon(Ru.nazwa)||klucz(Ru.nazwa))+"|"+par,ord:poz.length,m:{runda:Ru.nazwa,a:kopiaZ(bm.a),b:kopiaZ(bm.b),wynik:bm.wynik||"",sr:[bm.sr[0],bm.sr[1]],link:bm.link||"",godz:k.g}});
+  })});
+  /* 2) dotychczasowe przypisanie do sesji (dzień + indeks sesji), żeby ręczne grupowanie przetrwało */
+  var stare={}, dni={}, starKl=[];
+  M.dni.forEach(function(d){ dni[d.data]=d; d.sesje.forEach(function(s,si){ s.mecze.forEach(function(m){
+    var kk=d.data+"|"+(kanon(m.runda)||klucz(m.runda))+"|"+(pusty(m.a.n)&&pusty(m.b.n)?"#?":[klucz(m.a.n),klucz(m.b.n)].sort().join("|")); stare[kk]=s; if(!(pusty(m.a.n)&&pusty(m.b.n))) starKl.push(kk);
+  })})});
+  var ileStarych=M.dni.reduce(function(a,d){return a+d.sesje.reduce(function(b,s){return b+s.mecze.length},0)},0);
+  /* czyścimy mecze ze starych sesji, ale zostawiamy dni i sesje (godziny „od”, kanały) */
+  M.dni.forEach(function(d){d.sesje.forEach(function(s){s.mecze=[]})});
+  poz.sort(function(a,b){return a.iso<b.iso?-1:a.iso>b.iso?1:(a.g||"99:99")<(b.g||"99:99")?-1:(a.g||"99:99")>(b.g||"99:99")?1:a.ord-b.ord});
+  poz.forEach(function(p){
+    var d=dni[p.iso];
+    if(!d){
+      var wz=null; M.dni.forEach(function(x){ if(x.data<p.iso&&(!wz||x.data>wz.data)) wz=x }); if(!wz) wz=M.dni[0];
+      d={data:p.iso,turniej:M.turniej||(wz?wz.turniej:""),tv:wz?wz.tv:"",sesje:[]}; M.dni.push(d); dni[p.iso]=d; R.dni++;
+    }
+    var s=stare[p.iso+"|"+p.kl]; if(s&&d.sesje.indexOf(s)<0) s=null;
+    if(!s){
+      if(!d.sesje.length){ d.sesje.push({od:p.g||"",tv:"",mecze:[]}) }
+      var ss=d.sesje.slice().sort(function(a,b){return pad5(a.od)<pad5(b.od)?-1:pad5(a.od)>pad5(b.od)?1:0});
+      s=p.g?ss[0]:ss[ss.length-1]; if(p.g) ss.forEach(function(x){ if(x.od&&pad5(x.od)<=p.g) s=x });
+      R.nowe++;
+    }
+    s.mecze.push(p.m); R.mecze++;
+  });
+  if(M.turniej) M.dni.forEach(function(d){d.turniej=M.turniej});
+  /* 3) sprzątanie: puste sesje bez własnego kanału i puste dni znikają */
+  M.dni.forEach(function(d){ d.sesje=d.sesje.filter(function(s){return s.mecze.length||s.tv}); d.sesje.sort(function(a,b){return pad5(a.od)<pad5(b.od)?-1:pad5(a.od)>pad5(b.od)?1:0}); d.sesje.forEach(sortSes) });
+  var puste=M.dni.filter(function(d){return !d.sesje.length}); puste.forEach(function(d){R.usuniete.push("dzień "+d.data)});
+  M.dni=M.dni.filter(function(d){return d.sesje.length}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:0});
+  var nk={}; poz.forEach(function(p){nk[p.iso+"|"+p.kl]=1}); R.ubyloMeczy=starKl.filter(function(k){return !nk[k]}).length;
+  return R;
+}
 /*LOGIKA_END*/
 
 /* ---------- drabinka: edytor ---------- */
-var drR=0, widokPod="mecze";
+var drR=0, widokPod="drabinka";
 function wierszDr(r,j,m){
   var base='data-r="'+r+'" data-j="'+j+'" ';
   function fl(z,id){var u=flagaUrl(z.k);return '<span class="fl" data-fl="'+id+'">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
   function p(f,v,att){return base+'data-f="'+f+'" value="'+esc(v)+'" '+(att||'')}
   return '<div class="m" data-dj="'+j+'"><span class="nr">'+(j+1)+'.</span>'
    +'<input class="lk" '+p("link",m.link,'placeholder="link" title="Link: przed wynikiem ikona „i” (INFO), po wpisaniu wyniku ikona statystyk"')+'>'
-   +'<input class="r" '+p("kiedy",m.kiedy,'placeholder="kiedy" title="np. 27.12, 20:15"')+'>'
+   +'<input class="r" '+p("kiedy",m.kiedy,'placeholder="27.12, 20:45" title="Data i godzina, np. 27.12, 20:45 – na tej podstawie powstaje harmonogram"')+'>'
    +'<input class="n" list="dl-zaw" '+p("a.n",m.a.n,'placeholder="Zawodnik 1"')+'>'
    +'<input class="k" list="dl-flagi" '+p("a.k",m.a.k,'placeholder="flaga"')+'>'+fl(m.a,'a')
    +'<span class="vs">–</span>'
    +'<input class="n" list="dl-zaw" '+p("b.n",m.b.n,'placeholder="Zawodnik 2"')+'>'
    +'<input class="k" list="dl-flagi" '+p("b.k",m.b.k,'placeholder="flaga"')+'>'+fl(m.b,'b')
-   +'<input class="w" '+p("wynik",m.wynik,'placeholder="3-0" title="Wynik"')+'>'
+   +'<input class="w" '+p("wynik",m.wynik,'placeholder="3-0"')+'>'
    +'<input class="sr" '+p("sr0",m.sr[0],'placeholder="śr. 1"')+'>'
    +'<input class="sr" '+p("sr1",m.sr[1],'placeholder="śr. 2"')+'>'
-   +'<span class="akc"><button class="mala niebezp" data-act="dr-czysc" '+base+'title="Wyczyść wynik i średnie">wynik ✕</button></span></div>';
+   +'<span class="akc"><button class="mala niebezp" data-act="dr-usun" '+base+'title="Usuń ten mecz z drabinki">✕</button></span></div>';
 }
 function rysujDrab(){
+  if(drR>=M.drab.length) drR=Math.max(M.drab.length-1,0);
   var R=M.drab[drR], e=$("#drab-edytor");
   var h='<div class="pasek" style="padding:0;border:0;background:none"><label>Runda: <select id="dr-runda">'
     +M.drab.map(function(x,i){return '<option value="'+i+'"'+(i===drR?' selected':'')+'>'+esc(x.nazwa)+' ('+x.mecze.length+' mecz.)</option>'}).join("")
-    +'</select></label></div><p class="opis">Pary możesz wpisywać ręcznie (zwłaszcza 1. rundę). Zawodnik: „(32) Imię Nazwisko”, flaga: kod kraju. Wyniki, awanse i nowe pary w harmonogramie uzupełni przycisk „Aktualizuj drabinkę” na górze; wszystko, co zmienisz tu ręcznie, zapisze się razem z „Opublikuj na GitHubie”.</p>';
-  R.mecze.forEach(function(m,j){h+=wierszDr(drR,j,m)});
+    +'</select></label>'
+    +(R?'<label>Nazwa: <input id="dr-nazwa" value="'+esc(R.nazwa)+'" style="width:150px"></label>':'')
+    +'<button id="dr-runda-dodaj" title="Dodaje nową rundę po wybranej (albo na początku, gdy nie ma żadnej)">+ Runda</button>'
+    +(R?'<button id="dr-runda-usun" class="niebezp" title="Usuwa wybraną rundę razem z jej meczami">Usuń rundę</button>':'')
+    +'</div>'+(R?'<p class="opis">Wpisuj tu wszystko: pary, termin (np. 27.12, 20:45), link, wynik i średnie. Zwycięzców do następnej rundy wpisujesz ręcznie. Przycisk „Aktualizuj dane do harmonogramu z drabinki” na górze buduje z tego harmonogram (dni i mecze chronologicznie); sesje i kanały TV ustawiasz potem w zakładce „Harmonogram”.</p>':'<div class="pusto">Brak rund. Kliknij „+ Runda”.</div>');
+  if(R){ R.mecze.forEach(function(m,j){h+=wierszDr(drR,j,m)}); h+='<div style="padding:8px 0 0"><button id="dr-mecz-dodaj">+ Mecz</button></div>' }
   e.innerHTML=h; podglad();
 }
 $("#drab-edytor").addEventListener("input",function(e){
-  var el=e.target, f=el.dataset&&el.dataset.f; if(!f||el.dataset.r===undefined) return;
+  var el=e.target;
+  if(el.id==="dr-nazwa"){ M.drab[drR].nazwa=el.value; zapisz(); podglad(); var o=$("#dr-runda").options[drR]; if(o) o.textContent=el.value+" ("+M.drab[drR].mecze.length+" mecz.)"; opcjeRund(); return }
+  var f=el.dataset&&el.dataset.f; if(!f||el.dataset.r===undefined) return;
   var m=M.drab[+el.dataset.r].mecze[+el.dataset.j], v=el.value;
   if(f==="a.n")m.a.n=v; else if(f==="a.k")m.a.k=v; else if(f==="b.n")m.b.n=v; else if(f==="b.k")m.b.k=v;
   else if(f==="sr0")m.sr[0]=v; else if(f==="sr1")m.sr[1]=v; else m[f]=v;
@@ -924,13 +1103,33 @@ $("#drab-edytor").addEventListener("change",function(e){
   if(el.id==="dr-runda"){drR=+el.value;rysujDrab();return}
   var f=el.dataset&&el.dataset.f;
   if(f==="a.n"||f==="b.n"){
-    var k=zaw[el.value]||zaw[el.value.replace(/^\(\d+\)\s*/,"")], kEl=el.closest(".m").querySelector('[data-f="'+f[0]+'.k"]');
-    if(k&&kEl&&!kEl.value){kEl.value=k;kEl.dispatchEvent(new Event("input",{bubbles:true}))}
+    var k=znajdzKraj(el.value), kEl=el.closest(".m").querySelector('[data-f="'+f[0]+'.k"]');
+    if(k&&kEl&&kEl.value!==k){kEl.value=k;kEl.dispatchEvent(new Event("input",{bubbles:true}))}
   }
+  if(f&&/\.k$/.test(f)){ var nEl=el.closest(".m").querySelector('[data-f="'+f[0]+'.n"]'); if(nEl) ucz(nEl.value,el.value,true) }
 });
+function opcjeRund(){ if(typeof bazaWiedzy==="function") bazaWiedzy() }
 $("#drab-edytor").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-act]"); if(!b||b.dataset.act!=="dr-czysc") return;
-  var m=M.drab[+b.dataset.r].mecze[+b.dataset.j]; m.wynik=""; m.sr=["",""]; zapisz(); rysujDrab();
+  var t=e.target;
+  if(t.id==="dr-mecz-dodaj"){ M.drab[drR].mecze.push(pustyMeczDr()); zapisz(); rysujDrab(); window.scrollTo(0,document.body.scrollHeight); return }
+  if(t.id==="dr-runda-dodaj"){
+    var nz=prompt("Nazwa nowej rundy (zostanie wstawiona po wybranej):","");
+    if(nz===null) return; nz=nz.trim(); if(!nz) return status("Podaj nazwę rundy.","err");
+    var poprz=M.drab[drR], ile=poprz?Math.max(1,Math.ceil(poprz.mecze.length/2)):1, nowa={nazwa:nz,mecze:[]};
+    for(var i=0;i<ile;i++) nowa.mecze.push(pustyMeczDr());
+    var poz=M.drab.length?drR+1:0; M.drab.splice(poz,0,nowa); drR=poz; zapisz(); opcjeRund(); rysujDrab(); return
+  }
+  if(t.id==="dr-runda-usun"){
+    var R=M.drab[drR], zaw=R.mecze.filter(function(m){return m.a.n||m.b.n||m.wynik}).length;
+    if(!confirm("Usunąć rundę „"+R.nazwa+"” razem z jej meczami"+(zaw?" ("+zaw+" z wpisanymi zawodnikami lub wynikiem)":"")+"?")) return;
+    M.drab.splice(drR,1); if(drR>=M.drab.length) drR=Math.max(M.drab.length-1,0); zapisz(); opcjeRund(); rysujDrab(); return
+  }
+  var b=t.closest("button[data-act]"); if(!b) return;
+  var R2=M.drab[+b.dataset.r], m=R2.mecze[+b.dataset.j];
+  if(b.dataset.act==="dr-usun"){
+    if((m.a.n||m.b.n||m.wynik)&&!confirm("Usunąć mecz "+(m.a.n||"?")+" – "+(m.b.n||"?")+" z drabinki? Kolejne mecze w tej rundzie przesuną się o jedno miejsce w górę.")) return;
+    R2.mecze.splice(+b.dataset.j,1); zapisz(); rysujDrab()
+  }
 });
 function ustawWidokPod(w){
   widokPod=w; $("#pw-mecze").className="mala"+(w==="mecze"?" on":""); $("#pw-drab").className="mala"+(w==="drabinka"?" on":""); podglad();
@@ -950,8 +1149,7 @@ $("#z-drab").onclick=function(){zakladka(true)};
 function pokazRaport(R){
   var r=$("#raport");
   function lista(t,kl,a){return a.length?'<div class="'+kl+'"><h4>'+t+' ('+a.length+')</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':''}
-  var zm=[]; if(R.wyniki)zm.push("wyniki przeniesione do drabinki: "+R.wyniki); if(R.linki)zm.push("linki przeniesione do drabinki: "+R.linki); if(R.awanse)zm.push("zawodnicy przesunięci do kolejnej rundy: "+R.awanse); if(R.pary)zm.push("nowe pary wstawione do harmonogramu: "+R.pary);
-  var h=lista("Błędy – tego nie udało się przenieść","bl",R.bledy)+lista("Uwagi","os",R.ostrz)+lista("Zmiany","zm",zm);
+  var h=lista("Pominięte – brak terminu w drabince (wpisz np. 27.12, 20:45)","os",R.bezTerminu)+lista("Usunięte z harmonogramu","os",R.usuniete)+lista("Zmiany","zm",R.zm||[]);
   if(!h){r.className="";r.innerHTML="";return}
   r.innerHTML='<button class="mala zam" id="raport-x">Zamknij ✕</button>'+h; r.className="on";
   $("#raport-x").onclick=function(){r.className="";r.innerHTML=""};
@@ -966,11 +1164,12 @@ $("#b-wp-kopiuj").onclick=function(){var a=$("#wp-kod-t");a.focus();a.select();
   (navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).then(function(){status("Skopiowano kod HTML.","ok")}).catch(function(){try{document.execCommand("copy");status("Skopiowano kod HTML.","ok")}catch(e){status("Zaznacz kod i skopiuj (Ctrl+C).","err")}})};
 $("#b-wp-zamknij").onclick=function(){$("#wp-kod").style.display="none"};
 $("#b-aktualizuj").onclick=function(){
-  var R=aktualizujDrabinke(M); zapisz(); rysuj(); rysujDrab(); pokazRaport(R);
-  var zm=R.wyniki+R.linki+R.awanse+R.pary;
-  if(R.bledy.length) status("Drabinka zaktualizowana częściowo: "+R.bledy.length+" mecz(e) nie pasuje do drabinki – szczegóły poniżej.","err");
-  else if(zm) status("Drabinka zaktualizowana (wyniki: "+R.wyniki+", linki: "+R.linki+", awanse: "+R.awanse+", nowe pary w harmonogramie: "+R.pary+").","ok");
-  else status("Drabinka jest aktualna – nic do zmiany.","ok");
+  var kopia=JSON.parse(JSON.stringify(M)), R=aktualizujHarmonogram(kopia);
+  if(R.ubyloMeczy>0&&!confirm("W harmonogramie jest "+R.ubyloMeczy+" mecz(e), których nie ma w drabince z terminem (albo mają inną parę). Po aktualizacji znikną z harmonogramu. Kontynuować?")) return status("Aktualizacja anulowana.","info");
+  M=kopia; sel=Math.min(sel,Math.max(M.dni.length-1,0)); zapisz(); rysuj(); rysujDrab();
+  R.zm=[]; R.zm.push("mecze w harmonogramie: "+R.mecze+" (w "+M.dni.length+" dniach)"); if(R.dni)R.zm.push("nowe dni: "+R.dni); if(R.nowe)R.zm.push("mecze nowe lub przeniesione (przypisane do sesji wg godziny): "+R.nowe);
+  pokazRaport(R);
+  status("Harmonogram zaktualizowany z drabinki: "+R.mecze+" meczów w "+M.dni.length+" dniach"+(R.bezTerminu.length?" ("+R.bezTerminu.length+" bez terminu – pominięte)":"")+".","ok");
 };
 
 /* ---------- wyjście ---------- */
@@ -987,18 +1186,23 @@ $("#b-publikuj").onclick=function(){
      return fetch(urlGH(),{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},naglGH()),body:JSON.stringify(body)});
    })
    .then(function(r){ if(!r.ok) throw new Error(bladGH(r)); return r.json() })
-   .then(function(){status("Opublikowano. Zmiany na stronie pojawią się zwykle w ciągu 1–2 minut.","ok")})
+   .then(function(){
+     return publikujZawDoGH().then(function(n){status("Opublikowano"+(n?" (razem z bazą zawodników: "+n+" wpisów)":"")+". Zmiany na stronie pojawią się zwykle w ciągu 1–2 minut.","ok")},
+       function(e){status("Mecze opublikowane, ale nie udało się zapisać bazy zawodników: "+(e.message||"błąd GitHuba"),"err")});
+   })
    .catch(function(e){status(e.message||"Nie udało się opublikować.","err")});
 };
 
 function maDrab(X){return X.drab.some(function(R){return R.mecze.some(function(m){return m.a.n||m.b.n})})}
 /* ---------- start ---------- */
 function init(){
-  wczytajU(); ustawPodglad();
-  try{var szk=localStorage.getItem(LS); M=szk?normalizuj(JSON.parse(szk)):normalizuj(START)}catch(e){M=normalizuj(START)}
-  if(!M.dni.length) M=normalizuj(START);
-  if(!maDrab(M)) M.drab=normalizuj(START).drab;
-  rysuj(); rysujDrab();
+  wczytajU(); wczytajBaze(); ustawPodglad();
+  if(typeof fetch==="function"&&/^[^/\s]+\/[^/\s]+$/.test(U.repo)) wczytajZawZGH().then(function(){ if($("#baza-okno").style.display==="flex") rysujBaze() });
+  var zapisany=null; try{var szk=localStorage.getItem(LS); if(szk) zapisany=JSON.parse(szk)}catch(e){}
+  /* zapisany stan (także pusty, po „Zresetuj turniej”) ma pierwszeństwo; dane startowe tylko, gdy nic nie zapisano */
+  M=zapisany&&Array.isArray(zapisany.dni)?normalizuj(zapisany):normalizuj(START);
+  if(zapisany&&Array.isArray(zapisany.dni)&&!Array.isArray(zapisany.drab)&&!Array.isArray(zapisany.drabinka)) M.drab=normalizuj(START).drab;
+  rysuj(); rysujDrab(); zakladka(true);
 }
 
 /* ---------- hasło wejściowe ----------
