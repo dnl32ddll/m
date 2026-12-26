@@ -61,7 +61,7 @@ textarea.json{width:100%;height:130px;font-family:Consolas,monospace;font-size:.
 #raport ul{margin:0;padding-left:20px}
 #raport .zam{float:right}
 #raport .bl h4{color:#b3261e}#raport .os h4{color:#8a5a00}#raport .zm h4{color:#14632b}
-.zakl button.on{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
+.podglad button.on,.zakl button.on{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
 body.zablokowany>*:not(#brama):not(script){display:none}
 </style>
 </head>
@@ -116,6 +116,7 @@ body.zablokowany>*:not(#brama):not(script){display:none}
   </main>
   <aside class="podglad karta">
     <h3>Podgląd na żywo</h3>
+    <div class="pasek" style="padding:0 0 8px;border:0;background:none"><button class="mala on" id="pw-mecze">Mecze</button><button class="mala" id="pw-drab">Drabinka</button></div>
     <iframe id="pod" title="Podgląd widżetu"></iframe>
     <p class="opis" id="pod-info"></p>
   </aside>
@@ -684,7 +685,7 @@ function podglad(){
   clearTimeout(tPod);
   tPod=setTimeout(function(){
     var f=$("#pod"), d=M.dni[sel];
-    try{f.contentWindow.postMessage({lndPodglad:plain(),lndDrabinka:plainDrab(),dzien:d?d.data:""},"*")}catch(e){}
+    try{f.contentWindow.postMessage({lndPodglad:plain(),lndDrabinka:plainDrab(),lndWidok:widokPod,lndRunda:widokPod==="drabinka"?drR:null,dzien:d?d.data:""},"*")}catch(e){}
   },120);
 }
 window.addEventListener("message",function(e){
@@ -867,7 +868,7 @@ function aktualizujDrabinke(M){
 /*LOGIKA_END*/
 
 /* ---------- drabinka: edytor ---------- */
-var drR=0;
+var drR=0, widokPod="mecze";
 function wierszDr(r,j,m){
   var base='data-r="'+r+'" data-j="'+j+'" ';
   function fl(z,id){var u=flagaUrl(z.k);return '<span class="fl" data-fl="'+id+'">'+(u?'<img src="'+u+'" alt="">':'')+'</span>'}
@@ -913,10 +914,16 @@ $("#drab-edytor").addEventListener("click",function(e){
   var b=e.target.closest("button[data-act]"); if(!b||b.dataset.act!=="dr-czysc") return;
   var m=M.drab[+b.dataset.r].mecze[+b.dataset.j]; m.wynik=""; m.sr=["",""]; zapisz(); rysujDrab();
 });
+function ustawWidokPod(w){
+  widokPod=w; $("#pw-mecze").className="mala"+(w==="mecze"?" on":""); $("#pw-drab").className="mala"+(w==="drabinka"?" on":""); podglad();
+}
+$("#pw-mecze").onclick=function(){ustawWidokPod("mecze")};
+$("#pw-drab").onclick=function(){ustawWidokPod("drabinka")};
 function zakladka(d){
   $("#karta-harm").style.display=d?"none":"";$("#karta-drab").style.display=d?"":"none";
   $("#z-harm").className=d?"":"on";$("#z-drab").className=d?"on":"";
   if(d) rysujDrab();
+  ustawWidokPod(d?"drabinka":"mecze");
 }
 $("#z-harm").onclick=function(){zakladka(false)};
 $("#z-drab").onclick=function(){zakladka(true)};
