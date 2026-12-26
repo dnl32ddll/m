@@ -69,7 +69,7 @@ body.zablokowany>*:not(#brama):not(script){display:none}
 <div id="brama"><form id="brama-f" autocomplete="off"><input id="brama-h" type="password" aria-label=" " autofocus></form></div>
 <header>
   <h1>Panel meczów</h1>
-  <button id="b-aktualizuj" class="glowny" title="Przenosi wyniki z harmonogramu do drabinki, awansuje zwycięzców i wstawia nowe pary do harmonogramu">Aktualizuj drabinkę</button>
+  <button id="b-aktualizuj" class="glowny" title="Przenosi wyniki z harmonogramu do drabinki, awansuje zwycięzców i wstawia nowe pary do harmonogramu">Aktualizuj: wynik z harmonogramu do drabinki</button>
   <button id="b-publikuj" class="glowny">Opublikuj na GitHubie</button>
 </header>
 <div id="status"></div>
@@ -804,7 +804,7 @@ function szukaj(lista,an,bn){var ka=klucz(an),kb=klucz(bn);for(var i=0;i<lista.l
 function kopiaZ(z){return {n:z.n,k:z.k}}
 function dataPL(iso){return iso.slice(8,10)+"."+iso.slice(5,7)}
 function opisM(p){var m=p.m;return m.a.n+" – "+m.b.n+" ("+(m.runda||"?")+", "+dataPL(p.d.data)+")"}
-function aktualizujDrabinke(M){
+function aktualizujDrabinke(M,opcje){
   var R={wyniki:0,awanse:0,pary:0,bledy:[],ostrz:[]}, D=M.drab, plan=[], r, j;
   M.dni.slice().sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:0}).forEach(function(d){
     d.sesje.slice().sort(function(a,b){return a.od<b.od?-1:a.od>b.od?1:0}).forEach(function(s){
@@ -830,6 +830,7 @@ function aktualizujDrabinke(M){
     }
     if(!bm.kiedy) bm.kiedy=dataPL(p.d.data)+", "+p.s.od;
   });
+  if(opcje&&opcje.tylkoWyniki) return R;
   /* 2) zwycięzcy awansują do następnej rundy */
   for(r=0;r<6;r++) D[r].mecze.forEach(function(bm,j){
     var l=liczbyWyniku(bm.wynik); if(!l||l[0]===l[1]||pusty(bm.a.n)||pusty(bm.b.n)) return;
@@ -876,7 +877,7 @@ function rysujDrab(){
   var R=M.drab[drR], e=$("#drab-edytor");
   var h='<div class="pasek" style="padding:0;border:0;background:none"><label>Runda: <select id="dr-runda">'
     +M.drab.map(function(x,i){return '<option value="'+i+'"'+(i===drR?' selected':'')+'>'+esc(x.nazwa)+' ('+x.mecze.length+' mecz.)</option>'}).join("")
-    +'</select></label></div><p class="opis">Pary możesz wpisywać ręcznie (zwłaszcza 1. rundę). Zawodnik: „(32) Imię Nazwisko”, flaga: kod kraju. Wyniki i awanse uzupełni przycisk „Aktualizuj drabinkę” na górze.</p>';
+    +'</select></label></div><p class="opis">Pary możesz wpisywać ręcznie (zwłaszcza 1. rundę). Zawodnik: „(32) Imię Nazwisko”, flaga: kod kraju. Wyniki, awanse i nowe pary w harmonogramie uzupełni przycisk „Aktualizuj drabinkę” na górze; wszystko, co zmienisz tu ręcznie, zapisze się razem z „Opublikuj na GitHubie”.</p>';
   R.mecze.forEach(function(m,j){h+=wierszDr(drR,j,m)});
   e.innerHTML=h; podglad();
 }
