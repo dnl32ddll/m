@@ -65,6 +65,10 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
 .mecz.dr.b1{background:var(--karta-2)}
 .kd{color:var(--tekst-2);font-size:.75rem;white-space:nowrap}
 .z.wy .nm{font-weight:700}
+.mecz{position:relative;padding-right:40px}
+.lnk{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--godz);border:1px solid var(--linia-2);text-decoration:none;opacity:.85}
+.lnk:hover,.lnk:focus-visible{opacity:1;background:var(--akcent);border-color:var(--akcent);color:#fff;outline:0}
+.lnk svg{width:14px;height:14px;display:block}
 .mecz.pl,.mecz.dr.pl{background-image:linear-gradient(var(--polak-tlo),var(--polak-tlo))}
 .z .nm.tba{color:var(--tekst-2);font-weight:400}
 .drnav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
@@ -75,7 +79,7 @@ html,body{margin:0;background:var(--tlo);font-family:"Segoe UI",Roboto,Arial,san
 .z .sc{display:none}
 .z .sr{color:var(--tekst-2);font-size:.82rem;white-space:nowrap}
 @media (max-width:560px){
-  .mecz{grid-template-columns:1fr;row-gap:5px;padding:9px 12px}
+  .mecz{grid-template-columns:1fr;row-gap:5px;padding:9px 46px 9px 12px}
   .z.a{justify-content:flex-start;text-align:left}
   .z img{order:1}
   .z .nm{order:2;flex:1}
@@ -283,15 +287,23 @@ const DNI = [
   function zawodnik(txt){var p=String(txt).split("|");return {n:p[0].trim(),k:(p[1]||"").trim()}}
   function mecz(linia){
     if(linia&&typeof linia==="object")
-      return {a:zawodnik(linia.a),b:zawodnik(linia.b),wynik:linia.wynik||"",runda:linia.runda||"",sr:linia.sr||null};
+      return {a:zawodnik(linia.a),b:zawodnik(linia.b),wynik:linia.wynik||"",runda:linia.runda||"",sr:linia.sr||null,link:linia.link||""};
     var w="",r="",l=String(linia),i=l.lastIndexOf(" # ");
     if(i>0){r=l.slice(i+3).trim();l=l.slice(0,i)}
     i=l.lastIndexOf(" = ");
     if(i>0){w=l.slice(i+3).trim();l=l.slice(0,i)}
     var p=l.split(" - ");
-    return {a:zawodnik(p[0]),b:zawodnik(p[1]||""),wynik:w,runda:r};
+    return {a:zawodnik(p[0]),b:zawodnik(p[1]||""),wynik:w,runda:r,link:""};
   }
   function liczba(x){x=String(x).trim().replace(".",",");return /,\d$/.test(x)?x+"0":x}
+  var IKONA_INFO='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="2" height="5.5" rx="1"/><circle cx="8" cy="4.6" r="1.15"/></svg>',
+      IKONA_STAT='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="8" width="3" height="5.5" rx=".6"/><rect x="6.5" y="3" width="3" height="10.5" rx=".6"/><rect x="10.5" y="6" width="3" height="7.5" rx=".6"/></svg>';
+  function htmlLink(m){
+    var u=String(m.link||"").trim();
+    if(!/^https?:\/\//i.test(u)) return "";
+    var st=!!m.wynik;
+    return '<a class="lnk" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="'+(st?"Statystyki meczu":"Informacje o meczu")+'" aria-label="'+(st?"Statystyki meczu":"Informacje o meczu")+'">'+(st?IKONA_STAT:IKONA_INFO)+'</a>';
+  }
   function srOd(m,i){return m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr[i]:""}
   function wOd(m,i){var p=podziel(m.wynik);return p?p[i]:""}
   function htmlSrodek(m){
@@ -321,9 +333,9 @@ const DNI = [
   function wierszDr(m,r,i){
     var a=zawodnik(m.a||""), b=zawodnik(m.b||""), p=podziel(m.wynik);
     var wa=!!(p&&+p[0]>+p[1]), wb=!!(p&&+p[1]>+p[0]);
-    var sr=m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr:null, mm={wynik:m.wynik||"",sr:sr};
+    var sr=m.sr&&m.sr.length===2&&m.sr[0]!==""&&m.sr[1]!==""?m.sr:null, mm={wynik:m.wynik||"",sr:sr,link:m.link||""};
     return '<div class="mecz dr b'+grupaDr(r,i)+jestPolak(a,b)+'"><div class="kd">'+esc(m.kiedy||"")+'</div>'
-      +htmlZ(a,"a",srOd(mm,0),wOd(mm,0),wa)+htmlSrodek(mm)+htmlZ(b,"b",srOd(mm,1),wOd(mm,1),wb)+'</div>';
+      +htmlZ(a,"a",srOd(mm,0),wOd(mm,0),wa)+htmlSrodek(mm)+htmlZ(b,"b",srOd(mm,1),wOd(mm,1),wb)+htmlLink(mm)+'</div>';
   }
   function htmlDrabinka(dz){
     if(!USTAWIENIA.drabinka||!drab||!drab.length) return "";
@@ -397,7 +409,7 @@ const DNI = [
       (s.mecze||[]).forEach(function(l){
         var m=mecz(l), r=m.runda||s.runda||"";
         if(r!==ostR||USTAWIENIA.rundaPrzyKazdymMeczu){ if(r) html+='<div class="runda">'+esc(r)+'</div>'; ostR=r }
-        html+='<div class="mecz'+jestPolak(m.a,m.b)+'">'+htmlZ(m.a,"a",srOd(m,0),wOd(m,0))+htmlSrodek(m)+htmlZ(m.b,"b",srOd(m,1),wOd(m,1))+'</div>';
+        html+='<div class="mecz'+jestPolak(m.a,m.b)+'">'+htmlZ(m.a,"a",srOd(m,0),wOd(m,0))+htmlSrodek(m)+htmlZ(m.b,"b",srOd(m,1),wOd(m,1))+htmlLink(m)+'</div>';
       });
     });
     html+='</div><div class="pasek"><span>'+(dz&&!dzienWybrany?(idx+1)+' / '+dane.length+' dni':'')+'</span>'
